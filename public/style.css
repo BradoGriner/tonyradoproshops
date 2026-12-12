@@ -33,7 +33,7 @@ header nav a:hover,header nav a[aria-current]{border-color:var(--red)}
 .list{list-style:none;margin:0;padding:0;width:100%;border-top:3px solid var(--ink)}
 .list li{display:flex;justify-content:space-between;gap:18px;padding:13px 0;border-bottom:1px solid var(--line)}
 .list b{white-space:nowrap}.svc li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) auto;gap:8px 28px;align-items:baseline;padding:22px 0}
-.brands{display:flex;flex-wrap:wrap;gap:4px 28px;margin:0;padding:0;list-style:none;font:700 clamp(27px,3.2vw,40px)/1.25 'Barlow Condensed','Arial Narrow',sans-serif}
+
 .rack{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px}.rack article{display:grid;gap:8px;align-content:start}
 .rack img{width:100%;aspect-ratio:1;object-fit:contain;background:#eef0f6}
 table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:11px 0;border-bottom:1px solid #8886;font-weight:400}td{text-align:right}caption{text-align:left;font-weight:600;padding-bottom:8px}
@@ -51,3 +51,8 @@ header{padding-block:8px 2px}header img{height:58px}header nav{column-gap:20px;w
 .tony,.wide{height:auto}.wide{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 45%}
 td{white-space:nowrap;padding-left:12px}.btn{text-align:center}
 @media(max-width:800px){.row .btn{white-space:nowrap;padding-inline:16px;flex:1 1 auto}}
+.brands,.gear{list-style:none;margin:0;padding:0;width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.brands a{display:grid;justify-items:center;gap:10px;padding:18px 12px 12px;background:#fff;border:1px solid var(--line);border-radius:6px;font-weight:600;text-decoration:none}
+.brands a:hover{border-color:var(--navy)}.brands a:hover span{text-decoration:underline}.brands img{width:100%;height:62px;object-fit:contain}
+.gear{gap:26px 20px}.gear li{display:grid;gap:3px;align-content:start}.gear img{width:100%;height:170px;object-fit:contain;background:#fff;border-radius:6px;padding:10px;margin-bottom:6px}
+@media(max-width:800px){.brands,.gear{grid-template-columns:repeat(2,minmax(0,1fr))}.gear img{height:140px}}

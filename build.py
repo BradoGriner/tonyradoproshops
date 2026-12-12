@@ -13,7 +13,7 @@ shutil.copytree(ROOT / 'static', OUT)
 NAME, PHONE, EMAIL, URL, MAPS = c['name'], c['phone'], c['email'], c['url'], e(c['maps'])
 TEL = 'tel:+1' + re.sub(r'\D', '', PHONE)
 DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
-WHERE = f"{c['street']}, {c['city']}, {c['state']}"
+WHERE = f"{c['street']}, {c['city']}, {c['state']} {c['zip']}"
 HONOR = bool(c['honorRoll'])
 
 def js(o): return json.dumps(o, ensure_ascii=False).replace('<', '\\u003c')
@@ -39,7 +39,11 @@ def hours(season, caption):
 def prices(items):
     return '<ul class="list">' + ''.join(f'<li><span>{e(n)}</span><b>{e(p)}</b></li>' for n, p in items) + '</ul>'
 def brands(items):
-    return '<ul class="brands">' + ''.join(f'<li>{e(b)}</li>' for b in items) + '</ul>'
+    return '<ul class="brands">' + ''.join(
+        f'<li><a href="{e(b["link"])}" target="_blank" rel="noopener"><img src="img/brands/{e(b["logo"])}" alt="" loading="lazy"><span>{e(b["name"])}</span></a></li>' for b in items) + '</ul>'
+def gear(items):
+    return '<ul class="gear">' + ''.join(
+        f'<li><img src="img/gear/{e(g["photo"])}" alt="" loading="lazy"><span>{e(g["name"])}</span><b>{e(g["price"])}</b></li>' for g in items) + '</ul>'
 def rack_card(r):
     img = f'<img src="img/{e(r["photo"])}" alt="{e(r["name"])} bowling ball" loading="lazy">' if r.get('photo') else ''
     return f'<article>{img}<h3>{e(r["name"])}</h3><p><b>{e(r["price"])}</b> <span class="soft">Added {e(r["added"])}</span></p>{ask(r["name"])}</article>'
@@ -49,11 +53,11 @@ SERVICES = '<ul class="list svc">' + ''.join(
     f'<li><h3>{e(s["name"])}</h3><p class="soft">{e(s["text"])}</p><b>{e(s["price"] or "Call for price")}</b></li>' for s in c['services']) + '</ul>'
 RACK = '<div class="rack">' + ''.join(map(rack_card, c['rack'])) + '</div>' if c['rack'] else ''
 SIGN = '<section class="band sign"><p>Every ball price includes fitting, drilling and inserts.</p></section>'
-VISIT = f'''<section class="band navy"><div class="in two"><div class="stack"><h2>Come see us inside Laurel Lanes</h2><p class="soft">{WHERE}</p><div class="row">{CALL}<a class="btn alt" href="{MAPS}">Get directions</a></div></div><div class="stack" id="shop-hours">{hours('winter', 'Fall and winter hours')}{hours('summer', 'Summer hours, starting May 1')}</div></div></section>'''
+VISIT = f'''<section class="band navy"><div class="in two"><div class="stack"><h2>Come see us inside Laurel Lanes</h2><p class="soft">{WHERE}<br>Serving South Jersey and surrounding areas</p><div class="row">{CALL}<a class="btn alt" href="{MAPS}">Get directions</a></div></div><div class="stack" id="shop-hours">{hours('winter', 'Fall and winter hours')}{hours('summer', 'Summer hours, starting May 1')}</div></div></section>'''
 NAV = [('shop', 'What we carry'), ('services', 'Services'), ('about', 'About Tony')] + ([('honor-roll', 'Honor Roll')] if HONOR else []) + [('contact', 'Contact')]
 STORE = {'@context': 'https://schema.org', '@type': 'SportingGoodsStore', 'name': NAME, 'url': URL, 'telephone': PHONE, 'email': EMAIL,
          'image': URL + '/img/wall.jpg', 'sameAs': [c['instagram']],
-         'address': {'@type': 'PostalAddress', 'streetAddress': c['street'], 'addressLocality': c['city'], 'addressRegion': c['state'], 'addressCountry': 'US'}}
+         'address': {'@type': 'PostalAddress', 'streetAddress': c['street'], 'addressLocality': c['city'], 'addressRegion': c['state'], 'postalCode': c['zip'], 'addressCountry': 'US'}}
 
 def page(file, title, desc, body):
     canon = URL + '/' + ('' if file == 'index' else file)
@@ -78,7 +82,7 @@ def page(file, title, desc, body):
 g = c['google']
 new_rack = f'<section class="band"><div class="in stack"><h2>New on the rack</h2>{RACK}</div></section>' if RACK else ''
 page('index', f'{NAME} | Bowling balls and drilling in Maple Shade, NJ', 'Bowling balls, custom drilling, bags, shoes and repairs inside Laurel Lanes in Maple Shade, NJ. IBPSIA Advanced Certified.', f'''
-<section class="hero"><div class="stack"><h1>Tony Rado’s Pro Shop</h1><p>Bowling balls fitted and drilled to your hand, inside Laurel Lanes in Maple Shade.</p><div class="row">{CALL}{ask()}</div><p>{g['stars']} stars from {g['reviews']} Google reviews, {g['asOf']}</p></div><img src="img/wall.jpg" srcset="img/wall-small.jpg 1000w, img/wall.jpg 2000w" sizes="(max-width:800px) 100vw, 58vw" width="2000" height="1500" fetchpriority="high" alt="Four shelves of bowling balls on the wall at the pro shop"></section>
+<section class="hero"><div class="stack"><h1>Tony Rado’s Pro Shop</h1><p><b>Every season starts at Tony Rado’s.</b> Bowling balls fitted and drilled to your hand, inside Laurel Lanes in Maple Shade.</p><div class="row">{CALL}{ask()}</div><p>{g['stars']} stars from {g['reviews']} Google reviews, {g['asOf']}</p></div><img src="img/wall.jpg" srcset="img/wall-small.jpg 1000w, img/wall.jpg 2000w" sizes="(max-width:800px) 100vw, 58vw" width="2000" height="1500" fetchpriority="high" alt="Four shelves of bowling balls on the wall at the pro shop"></section>
 {SIGN}{new_rack}
 <section class="band"><div class="in stack"><h2>What Tony can do for your game</h2>{SERVICES}</div></section>
 <section class="band navy"><div class="in two mid"><img class="tony" src="img/tony.jpg" width="293" height="370" loading="lazy" alt="Tony Rado at the pro shop counter"><div class="stack"><div class="fact">40+ years</div><h2>Serving New Jersey and Pennsylvania bowlers</h2><p class="soft">Tony is IBPSIA Advanced Certified and the house pro at Laurel Lanes.</p><a class="btn alt" href="about.html">More about Tony</a></div></div></section>
@@ -89,8 +93,9 @@ page('shop', f'What we carry: balls, bags, shoes and accessories | {NAME}', 'Bow
 <section class="band"><div class="in two mid"><div class="stack"><h1>What we carry</h1><p>The wall changes, so the quickest way to find out what’s here is to call or ask. We don’t sell online. Come in, get fitted, and have your ball drilled to your hand.</p><div class="row">{CALL}{ask()}</div></div><img class="wide" src="img/bags.jpg" alt="Bowling bags lined up below the ball wall"></div></section>
 {SIGN}
 <section class="band"><div class="in stack"><h2>{'New on the rack' if RACK else 'Bowling balls'}</h2>{RACK}{brands(c['ballBrands'])}</div></section>
-<section class="band pale"><div class="in two"><div class="stack"><h2>Bags</h2>{prices(c['bags'])}<p class="soft">Many come in more colors. Ask what’s in.</p></div><div class="stack"><h2>Accessories</h2>{prices(c['accessories'])}<p class="soft">There’s a lot more in the shop.</p></div></div></section>
-<section class="band"><div class="in stack"><h2>Shoes</h2>{brands(c['shoeBrands'])}<p class="soft">Call with your size to order a pair.</p>{ask('Bowling shoes', 'Ask about shoes')}</div></section>
+<section class="band pale"><div class="in stack"><h2>Bags</h2>{gear(c['bags'])}<p class="soft">Many come in more colors. Ask what’s in.</p></div></section>
+<section class="band"><div class="in stack"><h2>Accessories</h2>{gear(c['accessories'])}<p class="soft">There’s a lot more in the shop.</p></div></section>
+<section class="band pale"><div class="in stack"><h2>Shoes</h2>{brands(c['shoeBrands'])}<p class="soft">Call with your size to order a pair.</p>{ask('Bowling shoes', 'Ask about shoes')}</div></section>
 {VISIT}''')
 
 page('services', f'Ball drilling, resurfacing, grips and lessons | {NAME}', 'Custom fitting and drilling, plug and redrill, resurfacing, grips and lessons from an IBPSIA Advanced Certified pro in Maple Shade, NJ.', f'''
@@ -112,7 +117,8 @@ page('contact', f'Contact and hours | {NAME}', f'Call {PHONE} or ask if we have 
 <label for="message">Anything else we should know?<textarea id="message" name="message" rows="4" maxlength="1500"></textarea></label>
 <label for="name">Your name<input id="name" name="name" autocomplete="name" required maxlength="80"></label>
 <label for="phone">Phone number<input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="30"></label>
-<button class="btn">{'Send' if live else 'Write the email'}</button><p id="sent" role="status"></p><p class="soft">We only use your number to answer you. <a href="privacy.html">Privacy</a></p></form></div></section>{VISIT}''')
+<label for="email">Email (optional)<input id="email" name="email" type="email" autocomplete="email" maxlength="120"></label>
+<button class="btn">{'Send' if live else 'Write the email'}</button><p id="sent" role="status"></p><p class="soft">We only use your contact details to answer you. <a href="privacy.html">Privacy</a></p></form></div></section>{VISIT}''')
 
 page('privacy', f'Privacy | {NAME}', 'How the shop uses what you send through this website.', f'''<section class="band"><div class="in stack"><h1>Privacy</h1><p>If you send us a message, we use your name and contact details to answer it. We don’t sell them or add you to a marketing list.</p><p>This website has no ads and no visitor tracking. To have a message deleted, call {PHONE}.</p></div></section>''')
 page('404', f'Page not found | {NAME}', 'That page has moved.', f'''<section class="band"><div class="in stack"><h1>That page isn’t here</h1><p>The website was rebuilt, so some old links have moved. Looking for a ball? Call and ask.</p><div class="row">{CALL}<a class="btn alt" href="shop.html">What we carry</a></div></div></section>''')

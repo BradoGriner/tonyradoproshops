@@ -10,32 +10,264 @@
   "maps": "https://www.google.com/maps/search/?api=1&query=Tony+Rado%27s+Pro+Shop+Laurel+Lanes+Maple+Shade+NJ",
   "instagram": "https://www.instagram.com/tonyradoproshopnj/",
   "formEndpoint": "",
-  "google": { "stars": "4.6", "reviews": 38, "asOf": "December 2026" },
+  "google": {
+    "stars": "4.6",
+    "reviews": 38,
+    "asOf": "December 2026"
+  },
   "hours": {
     "summerStart": "05-01",
     "summerEnd": "08-31",
     "sundayEnds": "01-01",
-    "winter": [["09:00","12:00"],["15:00","20:30"],["15:00","20:30"],["15:00","20:30"],["15:00","20:30"],["15:00","18:00"],["11:00","15:00"]],
-    "summer": [null,["16:00","20:00"],["16:00","20:00"],["16:00","20:00"],["16:00","20:00"],["16:00","20:00"],["12:00","15:00"]]
+    "winter": [
+      [
+        "09:00",
+        "12:00"
+      ],
+      [
+        "15:00",
+        "20:30"
+      ],
+      [
+        "15:00",
+        "20:30"
+      ],
+      [
+        "15:00",
+        "20:30"
+      ],
+      [
+        "15:00",
+        "20:30"
+      ],
+      [
+        "15:00",
+        "18:00"
+      ],
+      [
+        "11:00",
+        "15:00"
+      ]
+    ],
+    "summer": [
+      null,
+      [
+        "16:00",
+        "20:00"
+      ],
+      [
+        "16:00",
+        "20:00"
+      ],
+      [
+        "16:00",
+        "20:00"
+      ],
+      [
+        "16:00",
+        "20:00"
+      ],
+      [
+        "16:00",
+        "20:00"
+      ],
+      [
+        "12:00",
+        "15:00"
+      ]
+    ]
   },
   "services": [
-    { "name": "Fitting and drilling", "text": "Your ball is drilled to your hand, your style and the lanes you bowl on.", "price": "" },
-    { "name": "Plug and redrill", "text": "Changed your grip, or bought a used ball? The old holes are filled and redrilled to fit you.", "price": "" },
-    { "name": "Resurfacing and polishing", "text": "Sanding and polishing to bring back the surface and keep the hook consistent.", "price": "" },
-    { "name": "Grips and inserts", "text": "New finger and thumb inserts for a comfortable, secure hold.", "price": "" },
-    { "name": "Lessons and coaching", "text": "One-on-one help with your technique. Call to set up a time.", "price": "" }
+    {
+      "name": "Fitting and drilling",
+      "text": "Your ball is drilled to your hand, your style and the lanes you bowl on.",
+      "price": ""
+    },
+    {
+      "name": "Plug and redrill",
+      "text": "Changed your grip, or bought a used ball? The old holes are filled and redrilled to fit you.",
+      "price": ""
+    },
+    {
+      "name": "Resurfacing and polishing",
+      "text": "Sanding and polishing to bring back the surface and keep the hook consistent.",
+      "price": ""
+    },
+    {
+      "name": "Grips and inserts",
+      "text": "New finger and thumb inserts for a comfortable, secure hold.",
+      "price": ""
+    },
+    {
+      "name": "Lessons and coaching",
+      "text": "One-on-one help with your technique. Call to set up a time.",
+      "price": ""
+    }
   ],
   "rack": [],
-  "ballBrands": ["Storm","Roto Grip","900 Global","Hammer","Motiv","Brunswick","Radical","Ebonite","Columbia 300","Track","DV8"],
-  "shoeBrands": ["Brunswick","Dexter","KR Strikeforce"],
+  "ballBrands": [
+    {
+      "name": "Storm",
+      "logo": "storm.png",
+      "link": "https://www.stormbowling.com/"
+    },
+    {
+      "name": "Roto Grip",
+      "logo": "roto-grip.png",
+      "link": "https://www.stormbowling.com/roto-grip-brand"
+    },
+    {
+      "name": "900 Global",
+      "logo": "900-global.png",
+      "link": "https://www.stormbowling.com/900-global-brand"
+    },
+    {
+      "name": "Hammer",
+      "logo": "hammer.png",
+      "link": "https://hammerbowling.com/"
+    },
+    {
+      "name": "Motiv",
+      "logo": "motiv.svg",
+      "link": "https://www.motivbowling.com/"
+    },
+    {
+      "name": "Brunswick",
+      "logo": "brunswick.svg",
+      "link": "https://brunswickbowling.com/"
+    },
+    {
+      "name": "Radical",
+      "logo": "radical.svg",
+      "link": "https://radicalbowling.com/"
+    },
+    {
+      "name": "Ebonite",
+      "logo": "ebonite.svg",
+      "link": "https://ebonite.com/"
+    },
+    {
+      "name": "Columbia 300",
+      "logo": "columbia-300.png",
+      "link": "https://columbia300.com/"
+    },
+    {
+      "name": "Track",
+      "logo": "track.png",
+      "link": "https://trackbowling.com/"
+    },
+    {
+      "name": "DV8",
+      "logo": "dv8.svg",
+      "link": "https://dv8bowling.com/"
+    }
+  ],
+  "shoeBrands": [
+    {
+      "name": "Brunswick",
+      "logo": "brunswick.svg",
+      "link": "https://brunswickbowling.com/products/shoes"
+    },
+    {
+      "name": "Dexter",
+      "logo": "dexter.svg",
+      "link": "https://www.dexterbowling.com/"
+    },
+    {
+      "name": "KR Strikeforce",
+      "logo": "kr-strikeforce.png",
+      "link": "https://www.krstrikeforce.com/"
+    }
+  ],
   "bags": [
-    ["BSI Dash single","$89.95"],["BSI Dash double","$124.95"],["BSI Dash triple","$169.95"],
-    ["Vise clear triple","$109.95"],["KR Strikeforce triple","$229.95"],["Brunswick Edge double","$59.95"],
-    ["Storm single","$44.95"],["Storm patterned single","$44.95"],["Brunswick single","$44.95"]
+    {
+      "name": "BSI Dash single",
+      "price": "$89.95",
+      "photo": "bsi-dash-single-bag.png"
+    },
+    {
+      "name": "BSI Dash double",
+      "price": "$124.95",
+      "photo": "bsi-dash-double-bag.png"
+    },
+    {
+      "name": "BSI Dash triple",
+      "price": "$169.95",
+      "photo": "bsi-dash-triple-bag.png"
+    },
+    {
+      "name": "Vise clear triple",
+      "price": "$109.95",
+      "photo": "vise-clear-triple-bag.png"
+    },
+    {
+      "name": "KR Strikeforce triple",
+      "price": "$229.95",
+      "photo": "kr-strike-force-triple-bag.png"
+    },
+    {
+      "name": "Brunswick Edge double",
+      "price": "$59.95",
+      "photo": "brunswick-edge-double-bag.png"
+    },
+    {
+      "name": "Storm single",
+      "price": "$44.95",
+      "photo": "storm-single-bag.png"
+    },
+    {
+      "name": "Brunswick single",
+      "price": "$44.95",
+      "photo": "brunswick-single-bag.png"
+    },
+    {
+      "name": "Storm patterned single",
+      "price": "$44.95",
+      "photo": "storm-patterned-single-bag.png"
+    }
   ],
   "accessories": [
-    ["Master slide","$20"],["Vise performance tape","$15"],["Genesis See Saw","$10"],["Master skin patch","$7"],
-    ["KR Strikeforce grip ball","$15"],["KR Strikeforce glove","$15"],["Microfiber towel","$15"],["Shammy","$20"]
+    {
+      "name": "Master slide",
+      "price": "$20",
+      "photo": "master-master-slide.png"
+    },
+    {
+      "name": "Vise performance tape",
+      "price": "$15",
+      "photo": "vise-performance-tape.png"
+    },
+    {
+      "name": "Genesis See Saw",
+      "price": "$10",
+      "photo": "genesis-see-saw.png"
+    },
+    {
+      "name": "Master skin patch",
+      "price": "$7",
+      "photo": "master-skin-patch.png"
+    },
+    {
+      "name": "KR Strikeforce grip ball",
+      "price": "$15",
+      "photo": "kr-strikeforce-grip-ball.png"
+    },
+    {
+      "name": "Microfiber towel",
+      "price": "$15",
+      "photo": "microfiber-towel.png"
+    },
+    {
+      "name": "KR Strikeforce glove",
+      "price": "$15",
+      "photo": "kr-strikeforce-glove.png"
+    },
+    {
+      "name": "Shammy",
+      "price": "$20",
+      "photo": "bowling-shammy.png"
+    }
   ],
-  "honorRoll": []
+  "honorRoll": [],
+  "zip": "08052"
 }

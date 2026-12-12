@@ -17,7 +17,7 @@ if(form){
   if(form.dataset.mail)form.addEventListener('submit',e=>{
     e.preventDefault()
     const v=n=>form.elements[n].value.trim()
-    location.href=`mailto:${form.dataset.mail}?subject=${encodeURIComponent('Do you have: '+v('product'))}&body=${encodeURIComponent(`${v('message')}\n\nName: ${v('name')}\nPhone: ${v('phone')}`)}`
+    location.href=`mailto:${form.dataset.mail}?subject=${encodeURIComponent('Do you have: '+v('product'))}&body=${encodeURIComponent(`${v('message')}\n\nName: ${v('name')}\nPhone: ${v('phone')}${v('email')?'\nEmail: '+v('email'):''}`)}`
     document.getElementById('sent').textContent='Your email app should open with the message ready to send. If it doesn’t, please call the shop.'
   })
 }

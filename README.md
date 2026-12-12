@@ -10,3 +10,6 @@
 
 Confirm with Tony: winter and summer hours, the date summer hours end, Sundays after New Year's, all prices,
 brands, 40+ years and certification wording, whether he does one-on-one lessons, photo permission, public email.
+
+Bag and accessory photos live in `static/img/gear/`, brand logos in `static/img/brands/`. Brand names, logos and links are in `content.json`.
+Brand logos belong to their makers. Have Tony confirm he's a dealer for each brand shown before launch.
