@@ -69,3 +69,4 @@ td{white-space:nowrap;padding-left:12px}.btn{text-align:center}
 #showing{font-size:32px;margin-top:14px}#maker[hidden]{display:none}
 @media(max-width:800px){.logos{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.logos button{height:66px;padding:8px 6px 10px;font-size:17px}}
 .shopsign{display:block;width:100%;height:min(32vw,520px);object-fit:cover}
+.policy{background:var(--sign);color:#141a2e;border-radius:6px;font-weight:600}.policy h2{color:inherit}

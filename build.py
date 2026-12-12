@@ -113,7 +113,7 @@ page('shop', f'What we carry: balls, bags, shoes and accessories | {NAME}', 'Bow
 {VISIT}''')
 
 page('services', f'Ball drilling, resurfacing, grips and lessons | {NAME}', 'Ball drilling, plugging, resurfacing, grips and lessons from an IBPSIA Advanced Certified pro in Maple Shade, NJ.', f'''
-<section class="band"><div class="in stack"><h1>Services</h1><p>Getting a new ball drilled, or fixing up one you have? Here’s what the shop does and what it costs.</p>{PRICE_LIST}{POLICY}<div class="row">{CALL}{ask('', 'Send a question')}</div></div></section>{SIGN}{VISIT}''')
+<section class="band"><div class="in stack"><h1>Services</h1><p>Getting a new ball drilled, or fixing up one you have? Here’s what the shop does and what it costs.</p>{POLICY}{PRICE_LIST}<div class="row">{CALL}{ask('', 'Send a question')}</div></div></section>{SIGN}{VISIT}''')
 
 page('about', f'About Tony Rado, house pro at Laurel Lanes | {NAME}', 'Tony Rado is the IBPSIA Advanced Certified house pro at Laurel Lanes. His shop has served New Jersey and Pennsylvania bowlers for over 40 years.', f'''
 <section class="band navy"><div class="in two mid"><div class="stack"><h1>About Tony</h1><p>Tony Rado’s Pro Shop has served bowlers in New Jersey and Pennsylvania for over 40 years. Tony is the house pro at Laurel Lanes in Maple Shade.</p><p>He is IBPSIA Advanced Certified. IBPSIA is the trade association for bowling pro shops.</p>{CALL}</div><img class="tony" src="img/tony.jpg" width="293" height="370" alt="Tony Rado at the pro shop counter"></div></section>
