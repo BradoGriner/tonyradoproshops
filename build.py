@@ -94,9 +94,10 @@ g = c['google']
 new_rack = f'<section class="band"><div class="in stack"><h2>New on the wall</h2>{HOME_RACK}<a class="btn" href="shop.html">See all the balls</a></div></section>' if RACK else ''
 page('index', f'{NAME} | Bowling balls and drilling in Maple Shade, NJ', 'Bowling balls, custom drilling, bags, shoes and repairs inside Laurel Lanes in Maple Shade, NJ. IBPSIA Advanced Certified.', f'''
 <section class="hero"><div class="stack"><h1>Tony Rado’s Pro Shop</h1><p><b>Every season starts at Tony Rado’s.</b> Bowling balls fitted and drilled to your hand, inside Laurel Lanes in Maple Shade.</p><div class="row">{CALL}{ask()}</div><p>{g['stars']} stars from {g['reviews']} Google reviews, {g['asOf']}</p></div><img src="img/wall.jpg" srcset="img/wall-small.jpg 1000w, img/wall.jpg 2000w" sizes="(max-width:800px) 100vw, 58vw" width="2000" height="1500" fetchpriority="high" alt="Four shelves of bowling balls on the wall at the pro shop"></section>
-{SIGN}{new_rack}
-<section class="band"><div class="in stack"><h2>What Tony can do for your game</h2>{SERVICES}<a class="btn alt" href="services.html">See all services</a></div></section>
+{SIGN}
 <section class="band navy"><div class="in two mid"><img class="tony" src="img/tony.jpg" width="293" height="370" loading="lazy" alt="Tony Rado at the pro shop counter"><div class="stack"><div class="fact">40+ years</div><h2>Serving New Jersey and Pennsylvania bowlers</h2><p class="soft">Tony is IBPSIA Advanced Certified and the house pro at Laurel Lanes.</p><a class="btn alt" href="about.html">More about Tony</a></div></div></section>
+{new_rack}
+<section class="band"><div class="in stack"><h2>What Tony can do for your game</h2>{SERVICES}<a class="btn alt" href="services.html">See all services</a></div></section>
 <section class="band"><div class="in stack"><h2>The brands you bowl with</h2>{brands(c['ballBrands'])}<p class="soft">Looking for a certain ball? Call, or send us the name and we’ll tell you if it’s on the wall.</p><div class="row"><a class="btn" href="shop.html">See what we carry</a>{ask()}</div></div></section>
 {VISIT}''')
 

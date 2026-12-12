@@ -309,6 +309,27 @@
       "home": false
     },
     {
+      "brand": "900 Global",
+      "name": "Viking Conquest",
+      "released": "2026-06-26",
+      "photo": "900-global-viking-conquest.jpg",
+      "home": false
+    },
+    {
+      "brand": "900 Global",
+      "name": "Vengeance Returns",
+      "released": "2026-06-26",
+      "photo": "900-global-vengeance-returns.jpg",
+      "home": false
+    },
+    {
+      "brand": "900 Global",
+      "name": "Vengeance",
+      "released": "2026-01-30",
+      "photo": "900-global-vengeance.jpg",
+      "home": false
+    },
+    {
       "brand": "Motiv",
       "name": "Nebula",
       "photo": "motiv-nebula.jpg",
