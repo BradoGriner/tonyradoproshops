@@ -309,6 +309,203 @@
       "home": false
     },
     {
+      "brand": "Brunswick",
+      "name": "Combat Solid",
+      "released": "2026-08-13",
+      "photo": "brunswick-combat-solid.jpg",
+      "home": false
+    },
+    {
+      "brand": "Brunswick",
+      "name": "Warning Alert",
+      "released": "2026-08-13",
+      "photo": "brunswick-warning-alert.jpg",
+      "home": false
+    },
+    {
+      "brand": "Brunswick",
+      "name": "Team Brunswick White",
+      "released": "2026-08-13",
+      "photo": "brunswick-team-brunswick-white.jpg",
+      "home": false
+    },
+    {
+      "brand": "Brunswick",
+      "name": "Retro Flowers",
+      "released": "2026-08-13",
+      "photo": "brunswick-retro-flowers.jpg",
+      "home": false
+    },
+    {
+      "brand": "Brunswick",
+      "name": "Sea Turtle",
+      "released": "2026-08-13",
+      "photo": "brunswick-sea-turtle.jpg",
+      "home": false
+    },
+    {
+      "brand": "Radical",
+      "name": "Evil Eye Pearl",
+      "released": "2026-08-13",
+      "photo": "radical-evil-eye-pearl.jpg",
+      "home": false
+    },
+    {
+      "brand": "Radical",
+      "name": "Intel Tour",
+      "released": "2026-08-13",
+      "photo": "radical-intel-tour.jpg",
+      "home": false
+    },
+    {
+      "brand": "DV8",
+      "name": "Intense Collision",
+      "released": "2026-08-13",
+      "photo": "dv8-intense-collision.jpg",
+      "home": false
+    },
+    {
+      "brand": "Storm",
+      "name": "!Q Tour Sapphire",
+      "released": "2026-08-07",
+      "photo": "storm-q-tour-sapphire.jpg",
+      "home": false
+    },
+    {
+      "brand": "Roto Grip",
+      "name": "Wicked Gremlin",
+      "released": "2026-08-07",
+      "photo": "roto-grip-wicked-gremlin.jpg",
+      "home": false
+    },
+    {
+      "brand": "Track",
+      "name": "Theorem Delta",
+      "released": "2026-08-01",
+      "photo": "track-theorem-delta.jpg",
+      "home": false
+    },
+    {
+      "brand": "Motiv",
+      "name": "Jackal Ghost V2",
+      "released": "2026-08-01",
+      "photo": "motiv-jackal-ghost-v2.jpg",
+      "home": false
+    },
+    {
+      "brand": "Roto Grip",
+      "name": "Cosmos",
+      "released": "2026-07-17",
+      "photo": "roto-grip-cosmos.jpg",
+      "home": false
+    },
+    {
+      "brand": "Brunswick",
+      "name": "Fury Emerald/Black",
+      "released": "2026-07-16",
+      "photo": "brunswick-fury-emerald-black.jpg",
+      "home": false
+    },
+    {
+      "brand": "Brunswick",
+      "name": "Fury Orange/Red",
+      "released": "2026-07-16",
+      "photo": "brunswick-fury-orange-red.jpg",
+      "home": false
+    },
+    {
+      "brand": "Brunswick",
+      "name": "Fury Pink/Ice/Silver",
+      "released": "2026-07-16",
+      "photo": "brunswick-fury-pink-ice-silver.jpg",
+      "home": false
+    },
+    {
+      "brand": "Brunswick",
+      "name": "Fury Purple/Blue",
+      "released": "2026-07-16",
+      "photo": "brunswick-fury-purple-blue.jpg",
+      "home": false
+    },
+    {
+      "brand": "Brunswick",
+      "name": "Fury Red/Blue/Black",
+      "released": "2026-07-16",
+      "photo": "brunswick-fury-red-blue-black.jpg",
+      "home": false
+    },
+    {
+      "brand": "Radical",
+      "name": "No Doubt Hybrid",
+      "released": "2026-07-16",
+      "photo": "radical-no-doubt-hybrid.jpg",
+      "home": false
+    },
+    {
+      "brand": "Storm",
+      "name": "Tropical Surge Kiwi/Apple/Avocado",
+      "released": "2026-07-10",
+      "photo": "storm-tropical-surge-kiwi-apple-avocado.jpg",
+      "home": false
+    },
+    {
+      "brand": "Storm",
+      "name": "Tropical Surge Gold/Bronze/Medallion",
+      "released": "2026-07-10",
+      "photo": "storm-tropical-surge-gold-bronze-medallion.jpg",
+      "home": false
+    },
+    {
+      "brand": "Roto Grip",
+      "name": "hyped UP!",
+      "released": "2026-07-10",
+      "photo": "roto-grip-hyped-up.jpg",
+      "home": false
+    },
+    {
+      "brand": "Roto Grip",
+      "name": "Transform Pearl",
+      "released": "2026-07-10",
+      "photo": "roto-grip-transform-pearl.jpg",
+      "home": false
+    },
+    {
+      "brand": "Hammer",
+      "name": "Fallout",
+      "released": "2026-07-01",
+      "photo": "hammer-fallout.jpg",
+      "home": false
+    },
+    {
+      "brand": "Hammer",
+      "name": "Deep Ocean Vibe",
+      "released": "2026-07-01",
+      "photo": "hammer-deep-ocean-vibe.jpg",
+      "home": false
+    },
+    {
+      "brand": "Ebonite",
+      "name": "Spartan Pearl",
+      "released": "2026-07-01",
+      "photo": "ebonite-spartan-pearl.jpg",
+      "home": false
+    },
+    {
+      "brand": "900 Global",
+      "name": "Honey Badger Darkout",
+      "released": "2026-07-01",
+      "photo": "900-global-honey-badger-darkout.jpg",
+      "home": false,
+      "note": "overseas release"
+    },
+    {
+      "brand": "Motiv",
+      "name": "Sigma Tour Pearl",
+      "released": "2026-07-01",
+      "photo": "motiv-sigma-tour-pearl.jpg",
+      "home": false
+    },
+    {
       "brand": "900 Global",
       "name": "Viking Conquest",
       "released": "2026-06-26",
@@ -323,10 +520,398 @@
       "home": false
     },
     {
+      "brand": "Roto Grip",
+      "name": "Hustle VP",
+      "released": "2026-06-26",
+      "photo": "roto-grip-hustle-vp.jpg",
+      "home": false
+    },
+    {
+      "brand": "Roto Grip",
+      "name": "Hustle SOS",
+      "released": "2026-06-26",
+      "photo": "roto-grip-hustle-sos.jpg",
+      "home": false
+    },
+    {
+      "brand": "Brunswick",
+      "name": "Infinity Quest Pearl",
+      "released": "2026-06-11",
+      "photo": "brunswick-infinity-quest-pearl.jpg",
+      "home": false
+    },
+    {
+      "brand": "Radical",
+      "name": "Guru Oracle Pearl",
+      "released": "2026-06-11",
+      "photo": "radical-guru-oracle-pearl.jpg",
+      "home": false
+    },
+    {
+      "brand": "DV8",
+      "name": "Heckler Taunt",
+      "released": "2026-06-11",
+      "photo": "dv8-heckler-taunt.jpg",
+      "home": false
+    },
+    {
+      "brand": "Track",
+      "name": "Paragon Fire",
+      "released": "2026-06-01",
+      "photo": "track-paragon-fire.jpg",
+      "home": false
+    },
+    {
+      "brand": "Storm",
+      "name": "Alpha Crux",
+      "released": "2026-05-29",
+      "photo": "storm-alpha-crux.jpg",
+      "home": false
+    },
+    {
+      "brand": "Storm",
+      "name": "Rocket A.I.",
+      "released": "2026-05-01",
+      "photo": "storm-rocket-a-i.jpg",
+      "home": false
+    },
+    {
+      "brand": "Storm",
+      "name": "Monsoon",
+      "released": "2026-05-01",
+      "photo": "storm-monsoon.jpg",
+      "home": false
+    },
+    {
+      "brand": "Hammer",
+      "name": "Raw Hammer Red/White/Purple",
+      "released": "2026-05-01",
+      "photo": "hammer-raw-hammer-red-white-purple.jpg",
+      "home": false
+    },
+    {
+      "brand": "Hammer",
+      "name": "Raw Hammer Black/Grey",
+      "released": "2026-05-01",
+      "photo": "hammer-raw-hammer-black-grey.jpg",
+      "home": false
+    },
+    {
+      "brand": "Hammer",
+      "name": "Spawn",
+      "released": "2026-05-01",
+      "photo": "hammer-spawn.jpg",
+      "home": false
+    },
+    {
+      "brand": "Ebonite",
+      "name": "Turbo X NU",
+      "released": "2026-05-01",
+      "photo": "ebonite-turbo-x-nu.jpg",
+      "home": false
+    },
+    {
+      "brand": "Brunswick",
+      "name": "Strategy",
+      "released": "2026-04-16",
+      "photo": "brunswick-strategy.jpg",
+      "home": false
+    },
+    {
+      "brand": "Radical",
+      "name": "Revenge Pearl",
+      "released": "2026-04-16",
+      "photo": "radical-revenge-pearl.jpg",
+      "home": false
+    },
+    {
+      "brand": "Radical",
+      "name": "Revenge Solid",
+      "released": "2026-04-16",
+      "photo": "radical-revenge-solid.jpg",
+      "home": false
+    },
+    {
+      "brand": "Storm",
+      "name": "Norm Duke Clear",
+      "released": "2026-04-10",
+      "photo": "storm-norm-duke-clear.jpg",
+      "home": false
+    },
+    {
+      "brand": "Track",
+      "name": "Kinetic Sapphire Ice",
+      "released": "2026-04-01",
+      "photo": "track-kinetic-sapphire-ice.jpg",
+      "home": false
+    },
+    {
+      "brand": "900 Global",
+      "name": "Gear Mark",
+      "released": "2026-04-01",
+      "photo": "900-global-gear-mark.jpg",
+      "home": false,
+      "note": "overseas release"
+    },
+    {
+      "brand": "900 Global",
+      "name": "Origin Black Pearl",
+      "released": "2026-04-01",
+      "photo": "900-global-origin-black-pearl.jpg",
+      "home": false,
+      "note": "overseas release"
+    },
+    {
+      "brand": "900 Global",
+      "name": "Honey Badger Wine Pearl",
+      "released": "2026-04-01",
+      "photo": "900-global-honey-badger-wine-pearl.jpg",
+      "home": false,
+      "note": "overseas release"
+    },
+    {
+      "brand": "Motiv",
+      "name": "Venom Hysteria",
+      "released": "2026-04-01",
+      "photo": "motiv-venom-hysteria.jpg",
+      "home": false
+    },
+    {
+      "brand": "Radical",
+      "name": "Vexed",
+      "released": "2026-03-19",
+      "photo": "radical-vexed.jpg",
+      "home": false
+    },
+    {
+      "brand": "DV8",
+      "name": "Double Trouble",
+      "released": "2026-03-19",
+      "photo": "dv8-double-trouble.jpg",
+      "home": false
+    },
+    {
+      "brand": "Storm",
+      "name": "Ion Max Pearl",
+      "released": "2026-03-13",
+      "photo": "storm-ion-max-pearl.jpg",
+      "home": false
+    },
+    {
+      "brand": "Roto Grip",
+      "name": "Gremlin Tour-X",
+      "released": "2026-03-13",
+      "photo": "roto-grip-gremlin-tour-x.jpg",
+      "home": false
+    },
+    {
+      "brand": "Hammer",
+      "name": "Purple Pearl Urethane 78D",
+      "released": "2026-03-01",
+      "photo": "hammer-purple-pearl-urethane-78d.jpg",
+      "home": false
+    },
+    {
+      "brand": "Hammer",
+      "name": "Full Effect",
+      "released": "2026-03-01",
+      "photo": "hammer-full-effect.jpg",
+      "home": false
+    },
+    {
+      "brand": "Ebonite",
+      "name": "Game Breaker 5 Hybrid",
+      "released": "2026-03-01",
+      "photo": "ebonite-game-breaker-5-hybrid.jpg",
+      "home": false
+    },
+    {
+      "brand": "Columbia 300",
+      "name": "Pulse Hybrid",
+      "released": "2026-03-01",
+      "photo": "columbia-300-pulse-hybrid.jpg",
+      "home": false
+    },
+    {
+      "brand": "Motiv",
+      "name": "Supra Sport",
+      "released": "2026-03-01",
+      "photo": "motiv-supra-sport.jpg",
+      "home": false
+    },
+    {
+      "brand": "Storm",
+      "name": "Concept",
+      "released": "2026-02-27",
+      "photo": "storm-concept.jpg",
+      "home": false
+    },
+    {
+      "brand": "Storm",
+      "name": "Bionic",
+      "released": "2026-02-27",
+      "photo": "storm-bionic.jpg",
+      "home": false
+    },
+    {
+      "brand": "Radical",
+      "name": "Deep Impact",
+      "released": "2026-02-12",
+      "photo": "radical-deep-impact.jpg",
+      "home": false
+    },
+    {
+      "brand": "Storm",
+      "name": "Lightning Storm Clear",
+      "released": "2026-02-09",
+      "photo": "storm-lightning-storm-clear.jpg",
+      "home": false
+    },
+    {
+      "brand": "Track",
+      "name": "Stealth Mode Hybrid",
+      "released": "2026-02-01",
+      "photo": "track-stealth-mode-hybrid.jpg",
+      "home": false
+    },
+    {
+      "brand": "Track",
+      "name": "Synthesis",
+      "released": "2026-02-01",
+      "photo": "track-synthesis.jpg",
+      "home": false
+    },
+    {
+      "brand": "Columbia 300",
+      "name": "Piranha Solid",
+      "released": "2026-02-01",
+      "photo": "columbia-300-piranha-solid.jpg",
+      "home": false
+    },
+    {
+      "brand": "Motiv",
+      "name": "Evoke Mayhem",
+      "released": "2026-02-01",
+      "photo": "motiv-evoke-mayhem.jpg",
+      "home": false
+    },
+    {
       "brand": "900 Global",
       "name": "Vengeance",
       "released": "2026-01-30",
       "photo": "900-global-vengeance.jpg",
+      "home": false
+    },
+    {
+      "brand": "Roto Grip",
+      "name": "Transformer",
+      "released": "2026-01-23",
+      "photo": "roto-grip-transformer.jpg",
+      "home": false
+    },
+    {
+      "brand": "DV8",
+      "name": "Dark Side Curse",
+      "released": "2026-01-15",
+      "photo": "dv8-dark-side-curse.jpg",
+      "home": false
+    },
+    {
+      "brand": "Radical",
+      "name": "Outer Limits Black Hole",
+      "released": "2026-01-08",
+      "photo": "radical-outer-limits-black-hole.jpg",
+      "home": false
+    },
+    {
+      "brand": "Hammer",
+      "name": "Hammerhead Pearl",
+      "released": "2026-01-01",
+      "photo": "hammer-hammerhead-pearl.jpg",
+      "home": false
+    },
+    {
+      "brand": "Hammer",
+      "name": "Black Widow 3.0 Dynasty",
+      "released": "2026-01-01",
+      "photo": "hammer-black-widow-3-0-dynasty.jpg",
+      "home": false
+    },
+    {
+      "brand": "Ebonite",
+      "name": "Spartan",
+      "released": "2026-01-01",
+      "photo": "ebonite-spartan.jpg",
+      "home": false
+    },
+    {
+      "brand": "Motiv",
+      "name": "Apex Jackal",
+      "released": "2026-01-01",
+      "photo": "motiv-apex-jackal.jpg",
+      "home": false
+    },
+    {
+      "brand": "Columbia 300",
+      "name": "Street Rally",
+      "released": "2025-12-01",
+      "photo": "columbia-300-street-rally.jpg",
+      "home": false
+    },
+    {
+      "brand": "DV8",
+      "name": "Heckler Hybrid",
+      "released": "2025-11-20",
+      "photo": "dv8-heckler-hybrid.jpg",
+      "home": false
+    },
+    {
+      "brand": "Track",
+      "name": "Criterion Inverse",
+      "released": "2025-10-01",
+      "photo": "track-criterion-inverse.jpg",
+      "home": false
+    },
+    {
+      "brand": "Columbia 300",
+      "name": "Ricochet Return",
+      "released": "2025-10-01",
+      "photo": "columbia-300-ricochet-return.jpg",
+      "home": false
+    },
+    {
+      "brand": "Columbia 300",
+      "name": "Pulse",
+      "released": "2025-08-01",
+      "photo": "columbia-300-pulse.jpg",
+      "home": false
+    },
+    {
+      "brand": "Columbia 300",
+      "name": "Super Cuda PowerCOR Pearl",
+      "released": "2025-06-01",
+      "photo": "columbia-300-super-cuda-powercor-pearl.jpg",
+      "home": false
+    },
+    {
+      "brand": "Columbia 300",
+      "name": "Rally",
+      "released": "2025-04-01",
+      "photo": "columbia-300-rally.jpg",
+      "home": false
+    },
+    {
+      "brand": "Ebonite",
+      "name": "Game Breaker 5 Pearl",
+      "released": "2025-03-01",
+      "photo": "ebonite-game-breaker-5-pearl.jpg",
+      "home": false
+    },
+    {
+      "brand": "Columbia 300",
+      "name": "Piranha PowerCOR Pearl",
+      "released": "2025-02-01",
+      "photo": "columbia-300-piranha-powercor-pearl.jpg",
       "home": false
     },
     {

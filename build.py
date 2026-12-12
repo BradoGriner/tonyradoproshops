@@ -49,7 +49,7 @@ def gear(items):
 def when(r):
     if 'released' not in r: return ''
     d = date.fromisoformat(r['released'])
-    return f'<p class="soft rel" data-d="{d}">{d:%B} {d.year}</p>'
+    return f'<p class="soft rel" data-d="{d}">{d:%B} {d.year}{", " + e(r["note"]) if r.get("note") else ""}</p>'
 def rack(items, featured=False):
     return '<div class="rack">' + ''.join(
         f'<article data-b="{e(r["brand"])}"{" data-home" if r.get("home") else ""}{" hidden" if featured and not r.get("home") else ""}><img src="img/balls/{e(r["photo"])}" width="440" height="440" alt="{e(r["brand"])} {e(r["name"])} bowling ball" loading="lazy">'
@@ -93,7 +93,7 @@ def page(file, title, desc, body):
 ''', encoding='utf-8')
 
 g = c['google']
-new_rack = f'<section class="band"><div class="in stack"><h2>Brands we carry</h2><p class="soft">Pick a brand to see the balls Tony has.</p>{LOGOS}<h3 id="showing" role="status">New on the wall</h3>{HOME_RACK}<p id="none" hidden>None on the list right now. Call and ask what Tony can order.</p><div class="row"><a class="btn" href="shop.html">See all the balls</a><a class="btn alt" id="maker" target="_blank" rel="noopener" hidden></a></div></div></section>' if RACK else ''
+new_rack = f'<section class="band"><div class="in stack"><h2>Brands we carry</h2><p class="soft">Pick a brand to see its latest balls. Call to check what’s in the shop.</p>{LOGOS}<h3 id="showing" role="status">New on the wall</h3>{HOME_RACK}<p id="none" hidden>None on the list right now. Call and ask what Tony can order.</p><div class="row"><a class="btn" href="shop.html">See all the balls</a><a class="btn alt" id="maker" target="_blank" rel="noopener" hidden></a></div></div></section>' if RACK else ''
 page('index', f'{NAME} | Bowling balls and drilling in Maple Shade, NJ', 'Bowling balls, custom drilling, bags, shoes and repairs inside Laurel Lanes in Maple Shade, NJ. IBPSIA Advanced Certified.', f'''
 <section class="hero"><div class="stack"><h1>Tony Rado’s Pro Shop</h1><p><b>Every season starts at Tony Rado’s.</b> Bowling balls fitted and drilled to your hand, inside Laurel Lanes in Maple Shade.</p><div class="row">{CALL}{ask()}</div><p>{g['stars']} stars from {g['reviews']} Google reviews, {g['asOf']}</p></div><img src="img/wall.jpg" srcset="img/wall-small.jpg 1000w, img/wall.jpg 2000w" sizes="(max-width:800px) 100vw, 58vw" width="2000" height="1500" fetchpriority="high" alt="Four shelves of bowling balls on the wall at the pro shop"></section>
 {SIGN}
@@ -105,7 +105,7 @@ page('index', f'{NAME} | Bowling balls and drilling in Maple Shade, NJ', 'Bowlin
 page('shop', f'What we carry: balls, bags, shoes and accessories | {NAME}', 'Bowling balls, bags, shoes and accessories at the pro shop inside Laurel Lanes, Maple Shade, NJ. Call or ask if we have it.', f'''
 <section class="band"><div class="in two mid"><div class="stack"><h1>What we carry</h1><p>The wall changes, so the quickest way to find out what’s here is to call or ask. We don’t sell online. Come in, get fitted, and have your ball drilled to your hand.</p><div class="row">{CALL}{ask()}</div></div><img class="wide" src="img/bags.jpg" alt="Bowling bags lined up below the ball wall"></div></section>
 {SIGN}
-<section class="band"><div class="in stack"><h2>Bowling balls</h2><p class="soft">What Tony carries right now, newest first.</p>{FILTER}{RACK}<h2 class="gap">Brands we carry</h2>{brands(c['ballBrands'])}</div></section>
+<section class="band"><div class="in stack"><h2>Bowling balls</h2><p class="soft">The latest from every brand, newest first. Call to check what’s in the shop and what Tony can order.</p>{FILTER}{RACK}<h2 class="gap">Brands we carry</h2>{brands(c['ballBrands'])}</div></section>
 <section class="band pale"><div class="in stack"><h2>Bags</h2>{gear(c['bags'])}<p class="soft">Many come in more colors. Ask what’s in.</p></div></section>
 <section class="band"><div class="in stack"><h2>Accessories</h2>{gear(c['accessories'])}<p class="soft">There’s a lot more in the shop.</p></div></section>
 <section class="band pale"><div class="in stack"><h2>Shoes</h2>{brands(c['shoeBrands'])}<p class="soft">Call with your size to order a pair.</p>{ask('Bowling shoes', 'Ask about shoes')}</div></section>
@@ -116,6 +116,7 @@ page('services', f'Ball drilling, resurfacing, grips and lessons | {NAME}', 'Bal
 
 page('about', f'About Tony Rado, house pro at Laurel Lanes | {NAME}', 'Tony Rado is the IBPSIA Advanced Certified house pro at Laurel Lanes. His shop has served New Jersey and Pennsylvania bowlers for over 40 years.', f'''
 <section class="band navy"><div class="in two mid"><div class="stack"><h1>About Tony</h1><p>Tony Rado’s Pro Shop has served bowlers in New Jersey and Pennsylvania for over 40 years. Tony is the house pro at Laurel Lanes in Maple Shade.</p><p>He is IBPSIA Advanced Certified. IBPSIA is the trade association for bowling pro shops.</p>{CALL}</div><img class="tony" src="img/tony.jpg" width="293" height="370" alt="Tony Rado at the pro shop counter"></div></section>
+<img class="shopsign" src="img/sign.jpg" width="1600" height="512" loading="lazy" alt="The lit Rado’s Pro Shop sign, with a hammer that says Hammer Sold Here">
 <section class="band"><div class="in stack"><h2>What the shop does</h2>{SERVICES}</div></section>{VISIT}''')
 
 if HONOR:
