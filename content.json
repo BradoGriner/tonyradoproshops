@@ -716,48 +716,6 @@
       "link": "https://www.krstrikeforce.com/"
     }
   ],
-  "bags": [
-    {
-      "name": "BSI Dash single",
-      "price": "$89.95",
-      "photo": "bsi-dash-single-bag.png"
-    },
-    {
-      "name": "BSI Dash triple",
-      "price": "$169.95",
-      "photo": "bsi-dash-triple-bag.png"
-    },
-    {
-      "name": "Vise clear triple",
-      "price": "$109.95",
-      "photo": "vise-clear-triple-bag.png"
-    },
-    {
-      "name": "KR Strikeforce triple",
-      "price": "$229.95",
-      "photo": "kr-strike-force-triple-bag.png"
-    },
-    {
-      "name": "Brunswick Edge double",
-      "price": "$59.95",
-      "photo": "brunswick-edge-double-bag.png"
-    },
-    {
-      "name": "Storm single",
-      "price": "$44.95",
-      "photo": "storm-single-bag.png"
-    },
-    {
-      "name": "Brunswick single",
-      "price": "$44.95",
-      "photo": "brunswick-single-bag.png"
-    },
-    {
-      "name": "Storm patterned single",
-      "price": "$44.95",
-      "photo": "storm-patterned-single-bag.png"
-    }
-  ],
   "accessories": [
     {
       "name": "Master slide",
@@ -892,102 +850,195 @@
   ],
   "showPrices": false,
   "showServicePrices": true,
-  "bsiBags": [
+  "bagGroups": [
     {
-      "name": "Dash red",
-      "photo": "bsi-dash-red.jpg"
+      "id": "double-rollers",
+      "title": "BSI double rollers",
+      "ask": "BSI double roller bag",
+      "shape": "tall",
+      "text": "Roll two balls in instead of carrying them. There’s a shoe compartment too, and the handle folds away.",
+      "items": [
+        {
+          "name": "Dash gray",
+          "photo": "shop-bsi-gray.jpg"
+        },
+        {
+          "name": "Dash pink",
+          "photo": "shop-bsi-pink.jpg"
+        },
+        {
+          "name": "Dash purple",
+          "photo": "shop-bsi-purple.jpg"
+        },
+        {
+          "name": "Dash red",
+          "photo": "shop-bsi-red.jpg"
+        },
+        {
+          "name": "Dash orange",
+          "photo": "shop-bsi-orange.jpg"
+        },
+        {
+          "name": "Dash blue",
+          "photo": "shop-bsi-blue.jpg"
+        },
+        {
+          "name": "Prestige black",
+          "photo": "shop-bsi-black.jpg"
+        }
+      ]
     },
     {
-      "name": "Dash blue",
-      "photo": "bsi-dash-blue.jpg"
+      "id": "kr-double-rollers",
+      "title": "KR Strikeforce double rollers",
+      "ask": "KR Strikeforce double roller bag",
+      "shape": "taller",
+      "text": "Black with a color trim and matching wheels. There’s a purple one too.",
+      "items": [
+        {
+          "name": "Black and lime",
+          "photo": "shop-kr-lime.jpg"
+        },
+        {
+          "name": "Black and pink",
+          "photo": "shop-kr-pink.jpg"
+        },
+        {
+          "name": "Black and orange",
+          "photo": "shop-kr-orange.jpg"
+        },
+        {
+          "name": "Black and sky blue",
+          "photo": "shop-kr-sky.jpg"
+        }
+      ]
     },
     {
-      "name": "Dash orange",
-      "photo": "bsi-dash-orange.jpg"
+      "id": "triple-rollers",
+      "title": "KR Strikeforce triple and single rollers",
+      "ask": "KR Strikeforce roller bag",
+      "shape": "tall",
+      "text": "Triples for league nights and tournaments, and a single for one ball and shoes.",
+      "items": [
+        {
+          "name": "Konvoy triple, purple",
+          "photo": "shop-kr-konvoy-purple.jpg"
+        },
+        {
+          "name": "Konvoy triple, black and orange",
+          "photo": "shop-kr-konvoy-orange.jpg"
+        },
+        {
+          "name": "Drive triple, black and white",
+          "photo": "shop-kr-drive-white.jpg"
+        },
+        {
+          "name": "Royal Flush triple, USA",
+          "photo": "shop-kr-flush-usa.jpg"
+        },
+        {
+          "name": "Cruiser single, purple",
+          "photo": "shop-kr-cruiser-single-purple.jpg"
+        }
+      ]
     },
     {
-      "name": "Dash gray",
-      "photo": "bsi-dash-gray.jpg"
+      "id": "totes",
+      "title": "Three-ball totes",
+      "ask": "Three-ball tote",
+      "shape": "low",
+      "text": "Low bags on wheels that carry three balls.",
+      "items": [
+        {
+          "name": "Storm, teal and white",
+          "photo": "shop-tote-storm.jpg"
+        },
+        {
+          "name": "Hammer, USA 250th Anniversary",
+          "photo": "shop-tote-hammer.jpg"
+        }
+      ]
     },
     {
-      "name": "Prestige black",
-      "photo": "bsi-dash-black.jpg"
-    },
-    {
-      "name": "Dash pink",
-      "photo": "bsi-dash-pink.jpg"
-    },
-    {
-      "name": "Dash purple",
-      "photo": "bsi-dash-purple.jpg"
-    }
-  ],
-  "krBags": [
-    {
-      "name": "Cruiser",
-      "photo": "kr-strikeforce-cruiser-red-white-black.jpg",
-      "text": "Holds two balls and two pairs of shoes.",
-      "colors": [
-        "Navy/Blue/White Splash",
-        "Black/Red/White Splash",
-        "Leopard",
-        "Donuts",
-        "White Leopard",
-        "White/Black/Red Splash",
-        "USA Flag",
-        "Black",
-        "Stone",
-        "Red/White/Black",
-        "Pink",
-        "Teal",
-        "Royal/White/Black",
-        "Purple/White/Black"
-      ],
-      "colorText": "14 colors and prints, including red, royal, pink, leopard and USA flag"
-    },
-    {
-      "name": "Cruiser Arrow",
-      "photo": "kr-strikeforce-cruiser-arrow-royal.jpg",
-      "text": "Holds two balls and two pairs of shoes. Wider wheels.",
-      "colors": [
-        "Red",
-        "Pink",
-        "Royal",
-        "Purple",
-        "Steel"
-      ],
-      "colorText": "Red, pink, royal, purple or steel"
-    },
-    {
-      "name": "Hybrid X",
-      "photo": "kr-strikeforce-hybrid-x-purple.jpg",
-      "text": "More compact. Fits shoes up to size 15.",
-      "colors": [
-        "Charcoal",
-        "Black",
-        "Royal",
-        "Purple"
-      ],
-      "colorText": "Charcoal, black, royal or purple"
-    },
-    {
-      "name": "Konvoy",
-      "photo": "kr-strikeforce-konvoy-black-caribbean-blue.jpg",
-      "text": "Heavier fabric.",
-      "colors": [
-        "Black/Smoke",
-        "Black/Caribbean Blue"
-      ],
-      "colorText": "Black with smoke or Caribbean blue"
-    },
-    {
-      "name": "Royal Flush",
-      "photo": "kr-strikeforce-royal-flush-royal-black.jpg",
-      "text": "Extra heavy fabric. Fits shoes up to size 15.",
-      "colors": [
-        "Royal/Black"
-      ],
-      "colorText": "Royal and black"
+      "id": "single-bags",
+      "title": "Single-ball bags",
+      "ask": "Single-ball bag",
+      "shape": "square",
+      "text": "Carry bags for one ball, from BSI and VIP.",
+      "items": [
+        {
+          "name": "BSI Deluxe, red",
+          "photo": "shop-deluxe-red.jpg"
+        },
+        {
+          "name": "BSI Deluxe, gray",
+          "photo": "shop-deluxe-gray.jpg"
+        },
+        {
+          "name": "BSI Deluxe, blue",
+          "photo": "shop-deluxe-blue.jpg"
+        },
+        {
+          "name": "BSI Deluxe, black",
+          "photo": "shop-deluxe-black.jpg"
+        },
+        {
+          "name": "BSI, blue print",
+          "photo": "shop-deluxe-print.jpg"
+        },
+        {
+          "name": "BSI Nova, black",
+          "photo": "shop-nova-black.jpg"
+        },
+        {
+          "name": "BSI Nova, blue",
+          "photo": "shop-nova-blue.jpg"
+        },
+        {
+          "name": "BSI Nova, pink",
+          "photo": "shop-nova-pink.jpg"
+        },
+        {
+          "name": "BSI Nova, red",
+          "photo": "shop-nova-red.jpg"
+        },
+        {
+          "name": "BSI, purple and ice print",
+          "photo": "shop-nova-ice.jpg"
+        },
+        {
+          "name": "BSI, red print",
+          "photo": "shop-nova-red-print.jpg"
+        },
+        {
+          "name": "BSI, yellow print",
+          "photo": "shop-nova-yellow-print.jpg"
+        },
+        {
+          "name": "VIP, navy",
+          "photo": "shop-vip-navy.jpg"
+        },
+        {
+          "name": "VIP, light blue",
+          "photo": "shop-vip-light-blue.jpg"
+        },
+        {
+          "name": "VIP, purple",
+          "photo": "shop-vip-purple.jpg"
+        },
+        {
+          "name": "VIP, red",
+          "photo": "shop-vip-red.jpg"
+        },
+        {
+          "name": "VIP, gray",
+          "photo": "shop-vip-gray.jpg"
+        },
+        {
+          "name": "VIP, black",
+          "photo": "shop-vip-black.jpg"
+        }
+      ]
     }
   ]
 }
