@@ -58,7 +58,7 @@ def rack(items):
 CALL = f'<a class="btn" href="{TEL}">Call {PHONE}</a>'
 SERVICES = '<ul class="list svc">' + ''.join(
     f'<li><h3>{e(s["name"])}</h3><p class="soft">{e(s["text"])}</p>' + (f'<b>{e(s["price"])}</b>' if SHOW else '') + '</li>' for s in c['services']) + '</ul>'
-PRICE_LIST = '<div class="plist">' + ''.join(f'<div><h2>{e(g["title"])}</h2>{prices(g["items"], SHOW)}</div>' for g in c['priceList']) + '</div>'
+PRICE_LIST = '<div class="plist">' + ''.join(f'<div><h2>{e(g["title"])}{" <small>" + e(g["note"]) + "</small>" if g.get("note") else ""}</h2>{prices(g["items"], SHOW)}</div>' for g in c['priceList']) + '</div>'
 POLICY = '<div class="policy"><h2>Before you buy or drop off</h2>' + ''.join(f'<p>{e(p)}</p>' for p in c['policies']) + '</div>'
 RACK = rack(c['rack']) if c['rack'] else ''
 HOME_RACK = rack([r for r in c['rack'] if r.get('home')])
