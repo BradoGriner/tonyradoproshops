@@ -68,7 +68,7 @@ LOGOS = '<div class="logos" role="group" aria-label="Show balls by brand"><butto
 FILTER = '<div class="filter" hidden><button aria-pressed="true" data-b="">All</button>' + ''.join(f'<button aria-pressed="false" data-b="{e(b)}">{e(b)}</button>' for b in sorted({r['brand'] for r in c['rack']})) + '</div>'
 SIGN = '<section class="band sign"><p>Every ball price includes fitting and drilling.</p></section>'
 VISIT = f'''<section class="band navy"><div class="in two"><div class="stack"><h2>Come see us inside Laurel Lanes</h2><p class="soft">{WHERE}<br>Serving South Jersey and surrounding areas</p><div class="row">{CALL}<a class="btn alt" href="{MAPS}">Get directions</a></div></div><div class="stack" id="shop-hours">{hours('winter', 'Fall and winter hours')}{hours('summer', 'Summer hours, starting May 1')}</div></div></section>'''
-NAV = [('shop', 'What we carry'), ('services', 'Services'), ('about', 'About Tony')] + ([('honor-roll', 'Honor Roll')] if HONOR else []) + [('contact', 'Contact')]
+NAV = [('shop', 'Balls'), ('gear', 'Bags & shoes'), ('services', 'Services'), ('about', 'About')] + ([('honor-roll', 'Honor Roll')] if HONOR else []) + [('contact', 'Contact')]
 STORE = {'@context': 'https://schema.org', '@type': 'SportingGoodsStore', 'name': NAME, 'url': URL, 'telephone': PHONE, 'email': EMAIL,
          'image': URL + '/img/wall.jpg', 'sameAs': [c['instagram']],
          'address': {'@type': 'PostalAddress', 'streetAddress': c['street'], 'addressLocality': c['city'], 'addressRegion': c['state'], 'postalCode': c['zip'], 'addressCountry': 'US'}}
@@ -79,7 +79,7 @@ def page(file, title, desc, body):
     base = '<base href="/">' if file == '404' else ''
     data = f'<script type="application/ld+json">{js(STORE)}</script>' if file == 'index' else ''
     draft = '<div class="draft">Draft for Tony to review. Hours still need his OK.</div>' if c['draft'] else ''
-    menu = ''.join(f'<a href="{f}.html"{" aria-current=page" if f == file else ""}>{n}</a>' for f, n in NAV)
+    menu = ''.join(f'<a href="{f}.html"{" aria-current=page" if f == file else ""}>{e(n)}</a>' for f, n in NAV)
     (OUT / f'{file}.html').write_text(f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">{robots}
@@ -100,16 +100,25 @@ page('index', f'{NAME} | Bowling balls and drilling in Maple Shade, NJ', 'Bowlin
 {SIGN}
 <section class="band navy"><div class="in two mid"><img class="tony" src="img/tony.jpg" width="293" height="370" loading="lazy" alt="Tony Rado at the pro shop counter"><div class="stack"><div class="fact">40+ years</div><h2>Serving New Jersey and Pennsylvania bowlers</h2><p class="soft">Tony is IBPSIA Advanced Certified and the house pro at Laurel Lanes.</p><a class="btn alt" href="about.html">More about Tony</a></div></div></section>
 {new_rack}
+<section class="band pale"><div class="in two mid"><div class="stack"><h2>Double rollers from BSI and KR Strikeforce</h2><p>Roll two balls and your shoes in instead of carrying them. Tony has shoes and accessories too.</p><a class="btn" href="gear.html">See bags and shoes</a></div><img class="wide" src="img/bags.jpg" loading="lazy" alt="BSI double roller bags lined up below the ball wall"></div></section>
 <section class="band"><div class="in stack"><h2>What Tony can do for your game</h2>{SERVICES}<a class="btn alt" href="services.html">See all services</a></div></section>
 {VISIT}''')
 
-page('shop', f'What we carry: balls, bags, shoes and accessories | {NAME}', 'Bowling balls, bags, shoes and accessories at the pro shop inside Laurel Lanes, Maple Shade, NJ. Call or ask if we have it.', f'''
-<section class="band"><div class="in two mid"><div class="stack"><h1>What we carry</h1><p>The wall changes, so the quickest way to find out what’s here is to call or ask. We don’t sell online. Come in, get fitted, and have your ball drilled to your hand.</p><div class="row">{CALL}{ask()}</div></div><img class="wide" src="img/bags.jpg" alt="Bowling bags lined up below the ball wall"></div></section>
+page('shop', f'Bowling balls from Storm, Hammer, Motiv and more | {NAME}', 'Bowling balls on the wall at the pro shop inside Laurel Lanes, Maple Shade, NJ, fitted and drilled to your hand. Call or ask if we have it.', f'''
+<section class="band"><div class="in two mid"><div class="stack"><h1>Bowling balls</h1><p>The wall changes, so the quickest way to find out what’s here is to call or ask. We don’t sell online. Come in, get fitted, and have your ball drilled to your hand.</p><div class="row">{CALL}{ask()}</div></div><img class="wide" src="img/wall-small.jpg" alt="Four shelves of bowling balls on the wall at the pro shop"></div></section>
 {SIGN}
-<section class="band"><div class="in stack"><h2>Bowling balls</h2><p class="soft">What Tony has, newest first. Looking for another one? Call and ask what he can order.</p>{FILTER}{RACK}<h2 class="gap">Brands we carry</h2>{brands(c['ballBrands'])}</div></section>
-<section class="band pale"><div class="in stack"><h2>Bags</h2>{gear(c['bags'])}<p class="soft">Many come in more colors. Ask what’s in.</p></div></section>
-<section class="band"><div class="in stack"><h2>Accessories</h2>{gear(c['accessories'])}<p class="soft">There’s a lot more in the shop.</p></div></section>
-<section class="band pale"><div class="in stack"><h2>Shoes</h2>{brands(c['shoeBrands'])}<p class="soft">Call with your size to order a pair.</p>{ask('Bowling shoes', 'Ask about shoes')}</div></section>
+<section class="band"><div class="in stack"><h2>On the wall</h2><p class="soft">What Tony has, newest first. Looking for another one? Call and ask what he can order.</p>{FILTER}{RACK}<h2 class="gap">Brands we carry</h2>{brands(c['ballBrands'])}<p>Need something to carry it in? <a href="gear.html">See bags, shoes and accessories</a>.</p></div></section>
+{VISIT}''')
+
+BSI = '<ul class="gear roll">' + ''.join(f'<li><img src="img/gear/{e(g["photo"])}" alt="BSI {e(g["name"])} double roller bag" loading="lazy"><h3>{e(g["name"])}</h3>{ask("BSI " + g["name"] + " double roller bag", "Ask about this bag")}</li>' for g in c['bsiBags']) + '</ul>'
+KR = '<ul class="gear roll kr">' + ''.join(f'<li><img src="img/gear/{e(g["photo"])}" alt="KR Strikeforce {e(g["name"])} double roller bag" loading="lazy"><h3>{e(g["name"])}</h3><p>{e(g["text"])}</p><p class="soft">{e(g["colorText"])}</p>{ask("KR Strikeforce " + g["name"] + " double roller bag", "Ask about this bag")}</li>' for g in c['krBags']) + '</ul>'
+page('gear', f'Bowling bags, shoes and accessories | {NAME}', 'BSI and KR Strikeforce double roller bags, bowling shoes and accessories at the pro shop inside Laurel Lanes, Maple Shade, NJ.', f'''
+<section class="band"><div class="in two mid"><div class="stack"><h1>Bags, shoes and accessories</h1><p>Double rollers from BSI and KR Strikeforce, plus shoes, tape, towels and more. Come see them in the shop, or call and ask what’s in.</p><div class="row">{CALL}{ask()}</div><p><a href="#bags">Double rollers</a> &nbsp; <a href="#shoes">Shoes</a> &nbsp; <a href="#accessories">Accessories</a></p></div><img class="wide" src="img/bags.jpg" alt="BSI double roller bags in seven colors lined up below the ball wall"></div></section>
+<section class="band pale" id="bags"><div class="in stack"><h2>BSI double rollers</h2><p>Roll two balls in instead of carrying them. Each Dash has a padded spot for two balls, a shoe compartment that fits up to men’s size 14, and a handle that folds away.</p>{BSI}</div></section>
+<section class="band"><div class="in stack"><h2>KR Strikeforce double rollers</h2><p>Five styles, all with room for two balls and shoes. Call to check which colors are in the shop.</p>{KR}</div></section>
+<section class="band pale"><div class="in stack"><h2>More bags</h2>{gear(c['bags'])}<p class="soft">Many come in more colors. Ask what’s in.</p></div></section>
+<section class="band" id="shoes"><div class="in stack"><h2>Shoes</h2>{brands(c['shoeBrands'])}<p class="soft">Call with your size to order a pair.</p>{ask('Bowling shoes', 'Ask about shoes')}</div></section>
+<section class="band pale" id="accessories"><div class="in stack"><h2>Accessories</h2>{gear(c['accessories'])}<p class="soft">There’s a lot more in the shop.</p></div></section>
 {VISIT}''')
 
 page('services', f'Ball drilling, resurfacing, grips and lessons | {NAME}', 'Ball drilling, plugging, resurfacing, grips and lessons from an IBPSIA Advanced Certified pro in Maple Shade, NJ.', f'''
@@ -137,11 +146,11 @@ page('contact', f'Contact and hours | {NAME}', f'Call {PHONE} or ask if we have 
 <button class="btn">Send</button><p id="sent" role="status"></p><p class="soft">We only use your contact details to answer you. <a href="privacy.html">Privacy</a></p></form></div></section>{VISIT}''')
 
 page('privacy', f'Privacy | {NAME}', 'How the shop uses what you send through this website.', f'''<section class="band"><div class="in stack"><h1>Privacy</h1><p>If you send us a message, we use your name and contact details to answer it. We don’t sell them or add you to a marketing list.</p><p>This website has no ads and no visitor tracking. To have a message deleted, call {PHONE}.</p></div></section>''')
-page('thanks', f'Message sent | {NAME}', 'Your message was sent.', f'''<section class="band"><div class="in stack"><h1>Message sent</h1><p>Thanks. The shop will get back to you. Need an answer today? Calling is faster.</p><div class="row">{CALL}<a class="btn alt" href="shop.html">What we carry</a></div></div></section>''')
-page('404', f'Page not found | {NAME}', 'That page has moved.', f'''<section class="band"><div class="in stack"><h1>That page isn’t here</h1><p>The website was rebuilt, so some old links have moved. Looking for a ball? Call and ask.</p><div class="row">{CALL}<a class="btn alt" href="shop.html">What we carry</a></div></div></section>''')
+page('thanks', f'Message sent | {NAME}', 'Your message was sent.', f'''<section class="band"><div class="in stack"><h1>Message sent</h1><p>Thanks. The shop will get back to you. Need an answer today? Calling is faster.</p><div class="row">{CALL}<a class="btn alt" href="shop.html">See the balls</a></div></div></section>''')
+page('404', f'Page not found | {NAME}', 'That page has moved.', f'''<section class="band"><div class="in stack"><h1>That page isn’t here</h1><p>The website was rebuilt, so some old links have moved. Looking for a ball? Call and ask.</p><div class="row">{CALL}<a class="btn alt" href="shop.html">See the balls</a></div></div></section>''')
 
 old = {'/home': '/', '/aboutustrps': '/about', '/servicetrps': '/services', '/contacttrps': '/contact', '/reserve-with-trps-today': '/contact',
-       '/equipment-bowling-balls': '/shop', '/equipment-bowling-bags': '/shop', '/equipment-bowling-shoes': '/shop', '/equipment-bowling-accessories': '/shop', '/product-details/*': '/shop'}
+       '/equipment-bowling-balls': '/shop', '/equipment-bowling-bags': '/gear', '/equipment-bowling-shoes': '/gear', '/equipment-bowling-accessories': '/gear', '/product-details/*': '/shop'}
 if not HONOR: old['/honor-roll'] = '/about'
 (OUT / '_redirects').write_text(''.join(f'{a} {b} {302 if a == "/honor-roll" else 301}\n' for a, b in old.items()))
 (OUT / 'robots.txt').write_text('User-agent: *\nDisallow: /\n' if c['draft'] else f'User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\n')

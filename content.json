@@ -723,11 +723,6 @@
       "photo": "bsi-dash-single-bag.png"
     },
     {
-      "name": "BSI Dash double",
-      "price": "$124.95",
-      "photo": "bsi-dash-double-bag.png"
-    },
-    {
       "name": "BSI Dash triple",
       "price": "$169.95",
       "photo": "bsi-dash-triple-bag.png"
@@ -896,5 +891,103 @@
     "The shop is not responsible for balls left over 30 days."
   ],
   "showPrices": false,
-  "showServicePrices": true
+  "showServicePrices": true,
+  "bsiBags": [
+    {
+      "name": "Dash red",
+      "photo": "bsi-dash-red.jpg"
+    },
+    {
+      "name": "Dash blue",
+      "photo": "bsi-dash-blue.jpg"
+    },
+    {
+      "name": "Dash orange",
+      "photo": "bsi-dash-orange.jpg"
+    },
+    {
+      "name": "Dash gray",
+      "photo": "bsi-dash-gray.jpg"
+    },
+    {
+      "name": "Prestige black",
+      "photo": "bsi-dash-black.jpg"
+    },
+    {
+      "name": "Dash pink",
+      "photo": "bsi-dash-pink.jpg"
+    },
+    {
+      "name": "Dash purple",
+      "photo": "bsi-dash-purple.jpg"
+    }
+  ],
+  "krBags": [
+    {
+      "name": "Cruiser",
+      "photo": "kr-strikeforce-cruiser-red-white-black.jpg",
+      "text": "Holds two balls and two pairs of shoes.",
+      "colors": [
+        "Navy/Blue/White Splash",
+        "Black/Red/White Splash",
+        "Leopard",
+        "Donuts",
+        "White Leopard",
+        "White/Black/Red Splash",
+        "USA Flag",
+        "Black",
+        "Stone",
+        "Red/White/Black",
+        "Pink",
+        "Teal",
+        "Royal/White/Black",
+        "Purple/White/Black"
+      ],
+      "colorText": "14 colors and prints, including red, royal, pink, leopard and USA flag"
+    },
+    {
+      "name": "Cruiser Arrow",
+      "photo": "kr-strikeforce-cruiser-arrow-royal.jpg",
+      "text": "Holds two balls and two pairs of shoes. Wider wheels.",
+      "colors": [
+        "Red",
+        "Pink",
+        "Royal",
+        "Purple",
+        "Steel"
+      ],
+      "colorText": "Red, pink, royal, purple or steel"
+    },
+    {
+      "name": "Hybrid X",
+      "photo": "kr-strikeforce-hybrid-x-purple.jpg",
+      "text": "More compact. Fits shoes up to size 15.",
+      "colors": [
+        "Charcoal",
+        "Black",
+        "Royal",
+        "Purple"
+      ],
+      "colorText": "Charcoal, black, royal or purple"
+    },
+    {
+      "name": "Konvoy",
+      "photo": "kr-strikeforce-konvoy-black-caribbean-blue.jpg",
+      "text": "Heavier fabric.",
+      "colors": [
+        "Black/Smoke",
+        "Black/Caribbean Blue"
+      ],
+      "colorText": "Black with smoke or Caribbean blue"
+    },
+    {
+      "name": "Royal Flush",
+      "photo": "kr-strikeforce-royal-flush-royal-black.jpg",
+      "text": "Extra heavy fabric. Fits shoes up to size 15.",
+      "colors": [
+        "Royal/Black"
+      ],
+      "colorText": "Royal and black"
+    }
+  ]
 }

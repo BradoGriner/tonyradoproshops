@@ -70,3 +70,7 @@ td{white-space:nowrap;padding-left:12px}.btn{text-align:center}
 @media(max-width:800px){.logos{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.logos button{height:66px;padding:8px 6px 10px;font-size:17px}}
 .shopsign{display:block;width:100%;height:min(32vw,520px);object-fit:cover}
 .policy{background:var(--sign);color:#141a2e;border-radius:6px;font-weight:600}.policy h2{color:inherit}
+.roll{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:34px 22px}.roll li{display:flex;flex-direction:column;gap:8px}.roll img{height:230px}.roll .btn{margin-top:auto;padding-inline:8px;font-size:16px}.roll p{font-size:16px}
+@media(max-width:800px){.roll{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.roll img{height:160px}.roll .btn{font-size:15px;padding-inline:4px}header nav{font-size:15px}}
+.kr{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.kr img{height:auto;aspect-ratio:1;padding:0;object-fit:cover}
+@media(max-width:800px){.kr{grid-template-columns:repeat(2,minmax(0,1fr))}.kr img{height:auto}}

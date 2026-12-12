@@ -16,3 +16,5 @@ Bag and accessory photos live in `static/img/gear/`, brand logos in `static/img/
 Brand logos belong to their makers. Have Tony confirm he's a dealer for each brand shown before launch.
 
 In `rack`, `released` is the maker’s date (optional). A ball with a future date shows “Comes out ...” until that day.
+
+Bags: `bsiBags` and `krBags` in `content.json` are the double rollers on the Bags & shoes page (`gear`). Photos go in `static/img/gear/`.
