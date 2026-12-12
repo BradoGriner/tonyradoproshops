@@ -79,29 +79,29 @@
   },
   "services": [
     {
-      "name": "Fitting and drilling",
-      "text": "Your ball is drilled to your hand, your style and the lanes you bowl on.",
-      "price": ""
+      "name": "Drilling",
+      "text": "Bring in an undrilled ball and have it fitted and drilled to your hand.",
+      "price": "From $40"
     },
     {
-      "name": "Plug and redrill",
-      "text": "Changed your grip, or bought a used ball? The old holes are filled and redrilled to fit you.",
-      "price": ""
+      "name": "Plugging",
+      "text": "Changed your grip, or bought a used ball? Have the old holes filled.",
+      "price": "From $25"
     },
     {
       "name": "Resurfacing and polishing",
       "text": "Sanding and polishing to bring back the surface and keep the hook consistent.",
-      "price": ""
+      "price": "From $5"
     },
     {
-      "name": "Grips and inserts",
-      "text": "New finger and thumb inserts for a comfortable, secure hold.",
-      "price": ""
+      "name": "Grips and thumb slugs",
+      "text": "New finger inserts and thumb slugs for a comfortable, secure hold.",
+      "price": "From $12"
     },
     {
-      "name": "Lessons and coaching",
-      "text": "One-on-one help with your technique. Call to set up a time.",
-      "price": ""
+      "name": "Lessons",
+      "text": "Help with your technique, by appointment only.",
+      "price": "$50 per half hour"
     }
   ],
   "rack": [],
@@ -269,5 +269,92 @@
     }
   ],
   "honorRoll": [],
-  "zip": "08052"
+  "zip": "08052",
+  "priceList": [
+    {
+      "title": "Drill a blank ball",
+      "items": [
+        [
+          "Polyester",
+          "$40"
+        ],
+        [
+          "Viz-A-Ball",
+          "$45"
+        ],
+        [
+          "Reactive, symmetrical",
+          "$50"
+        ],
+        [
+          "Reactive, asymmetrical",
+          "$55"
+        ]
+      ]
+    },
+    {
+      "title": "Plug",
+      "items": [
+        [
+          "Thumb",
+          "$25"
+        ],
+        [
+          "Fingers",
+          "$25"
+        ],
+        [
+          "All holes",
+          "$50"
+        ]
+      ]
+    },
+    {
+      "title": "Grips and thumbs",
+      "items": [
+        [
+          "Finger inserts",
+          "$12"
+        ],
+        [
+          "Thumb slug",
+          "$20"
+        ],
+        [
+          "Vise IT",
+          "$50"
+        ]
+      ]
+    },
+    {
+      "title": "Ball care",
+      "items": [
+        [
+          "Sanding",
+          "$5"
+        ],
+        [
+          "Polishing",
+          "$5"
+        ],
+        [
+          "Resurface",
+          "$25"
+        ]
+      ]
+    },
+    {
+      "title": "Lessons",
+      "items": [
+        [
+          "Half hour, by appointment only",
+          "$50"
+        ]
+      ]
+    }
+  ],
+  "policies": [
+    "Custom drilled balls can’t be returned, except for a manufacturer defect.",
+    "The shop is not responsible for balls left over 30 days."
+  ]
 }
