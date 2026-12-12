@@ -17,6 +17,7 @@ DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Satur
 WHERE = f"{c['street']}, {c['city']}, {c['state']} {c['zip']}"
 HONOR = bool(c['honorRoll'])
 SHOW = c['showPrices']
+SHOW_SVC = c['showServicePrices']
 
 def js(o): return json.dumps(o, ensure_ascii=False).replace('<', '\\u003c')
 def clock(s):
@@ -57,8 +58,8 @@ def rack(items, featured=False):
 
 CALL = f'<a class="btn" href="{TEL}">Call {PHONE}</a>'
 SERVICES = '<ul class="list svc">' + ''.join(
-    f'<li><h3>{e(s["name"])}</h3><p class="soft">{e(s["text"])}</p>' + (f'<b>{e(s["price"])}</b>' if SHOW else '') + '</li>' for s in c['services']) + '</ul>'
-PRICE_LIST = '<div class="plist">' + ''.join(f'<div><h2>{e(g["title"])}{" <small>" + e(g["note"]) + "</small>" if g.get("note") else ""}</h2>{prices(g["items"], SHOW)}</div>' for g in c['priceList']) + '</div>'
+    f'<li><h3>{e(s["name"])}</h3><p class="soft">{e(s["text"])}</p>' + (f'<b>{e(s["price"])}</b>' if SHOW_SVC else '') + '</li>' for s in c['services']) + '</ul>'
+PRICE_LIST = '<div class="plist">' + ''.join(f'<div><h2>{e(g["title"])}{" <small>" + e(g["note"]) + "</small>" if g.get("note") else ""}</h2>{prices(g["items"], SHOW_SVC)}</div>' for g in c['priceList']) + '</div>'
 POLICY = '<div class="policy"><h2>Before you buy or drop off</h2>' + ''.join(f'<p>{e(p)}</p>' for p in c['policies']) + '</div>'
 RACK = rack(c['rack']) if c['rack'] else ''
 HOME_RACK = rack(c['rack'], True)
@@ -112,7 +113,7 @@ page('shop', f'What we carry: balls, bags, shoes and accessories | {NAME}', 'Bow
 {VISIT}''')
 
 page('services', f'Ball drilling, resurfacing, grips and lessons | {NAME}', 'Ball drilling, plugging, resurfacing, grips and lessons from an IBPSIA Advanced Certified pro in Maple Shade, NJ.', f'''
-<section class="band"><div class="in stack"><h1>Services</h1><p>Getting a new ball drilled, or fixing up one you have? Here’s what the shop does. Call for a price.</p>{PRICE_LIST}{POLICY}<div class="row">{CALL}{ask('', 'Send a question')}</div></div></section>{SIGN}{VISIT}''')
+<section class="band"><div class="in stack"><h1>Services</h1><p>Getting a new ball drilled, or fixing up one you have? Here’s what the shop does and what it costs.</p>{PRICE_LIST}{POLICY}<div class="row">{CALL}{ask('', 'Send a question')}</div></div></section>{SIGN}{VISIT}''')
 
 page('about', f'About Tony Rado, house pro at Laurel Lanes | {NAME}', 'Tony Rado is the IBPSIA Advanced Certified house pro at Laurel Lanes. His shop has served New Jersey and Pennsylvania bowlers for over 40 years.', f'''
 <section class="band navy"><div class="in two mid"><div class="stack"><h1>About Tony</h1><p>Tony Rado’s Pro Shop has served bowlers in New Jersey and Pennsylvania for over 40 years. Tony is the house pro at Laurel Lanes in Maple Shade.</p><p>He is IBPSIA Advanced Certified. IBPSIA is the trade association for bowling pro shops.</p>{CALL}</div><img class="tony" src="img/tony.jpg" width="293" height="370" alt="Tony Rado at the pro shop counter"></div></section>

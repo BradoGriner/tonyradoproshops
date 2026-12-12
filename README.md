@@ -2,7 +2,7 @@
 
 - Edit `content.json` (hours, prices, rack, Honor Roll), then run `python3 build.py`. The finished site is in `public/`.
 - Ball list: put a square photo in `static/img/balls/` and add to `rack`: `{"brand":"","name":"","photo":"file.jpg","home":true}`. `home` puts it on the home page.
-- `showPrices`: false hides every price on the site. Prices stay in `content.json`.
+- `showServicePrices`: true shows service prices. `showPrices`: false hides bag and accessory prices. Ball prices are never shown.
 - Honor Roll: add `["Name","300"]` to `honorRoll`. The page and menu link appear once there is at least one.
 - `formEndpoint`: empty means the form opens the visitor's email app. Put a form service URL here to send directly.
 - At launch set `"draft": false`. That removes the yellow strip and lets Google index the site.

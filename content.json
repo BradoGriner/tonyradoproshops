@@ -896,5 +896,6 @@
     "Custom drilled balls can’t be returned, except for a manufacturer defect.",
     "The shop is not responsible for balls left over 30 days."
   ],
-  "showPrices": false
+  "showPrices": false,
+  "showServicePrices": true
 }
