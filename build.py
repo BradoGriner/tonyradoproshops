@@ -75,7 +75,7 @@ STORE = {'@context': 'https://schema.org', '@type': 'SportingGoodsStore', 'name'
 
 def page(file, title, desc, body):
     canon = URL + '/' + ('' if file == 'index' else file)
-    robots = '<meta name="robots" content="noindex">' if c['draft'] or file == '404' else f'<link rel="canonical" href="{canon}">'
+    robots = '<meta name="robots" content="noindex">' if c['draft'] or file in ('404', 'thanks') else f'<link rel="canonical" href="{canon}">'
     base = '<base href="/">' if file == '404' else ''
     data = f'<script type="application/ld+json">{js(STORE)}</script>' if file == 'index' else ''
     draft = '<div class="draft">Draft for Tony to review. Hours still need his OK.</div>' if c['draft'] else ''
@@ -123,19 +123,21 @@ page('about', f'About Tony Rado, house pro at Laurel Lanes | {NAME}', 'Tony Rado
 if HONOR:
     page('honor-roll', f'Honor Roll | {NAME}', 'Honor scores from bowlers at Tony Rado’s Pro Shop.', f'<section class="band"><div class="in stack"><h1>Honor Roll</h1>{prices(c["honorRoll"])}</div></section>{VISIT}')
 
-live = bool(c['formEndpoint'])
-action = f'method="post" action="{e(c["formEndpoint"])}"' if live else f'data-mail="{EMAIL}"'
+# Netlify Forms: detected at deploy time, messages appear in the Netlify dashboard.
+action = f'name="ask" method="post" action="/thanks" data-netlify="true" netlify-honeypot="website" data-mail="{EMAIL}"'
 page('contact', f'Contact and hours | {NAME}', f'Call {PHONE} or ask if we have it. Hours and directions for the pro shop inside Laurel Lanes, Maple Shade, NJ.', f'''
 <section class="band"><div class="in two"><div class="stack"><h1>Ask if we have it</h1><p>Send the name of the ball, bag or shoe you want, or any question. Need an answer today? Calling is faster.</p>{CALL}<p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
 <form id="ask" {action}>
+<input type="hidden" name="form-name" value="ask"><p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
 <label for="product">What are you looking for?<input id="product" name="product" required maxlength="120"></label>
 <label for="message">Anything else we should know?<textarea id="message" name="message" rows="4" maxlength="1500"></textarea></label>
 <label for="name">Your name<input id="name" name="name" autocomplete="name" required maxlength="80"></label>
 <label for="phone">Phone number<input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="30"></label>
 <label for="email">Email (optional)<input id="email" name="email" type="email" autocomplete="email" maxlength="120"></label>
-<button class="btn">{'Send' if live else 'Write the email'}</button><p id="sent" role="status"></p><p class="soft">We only use your contact details to answer you. <a href="privacy.html">Privacy</a></p></form></div></section>{VISIT}''')
+<button class="btn">Send</button><p id="sent" role="status"></p><p class="soft">We only use your contact details to answer you. <a href="privacy.html">Privacy</a></p></form></div></section>{VISIT}''')
 
 page('privacy', f'Privacy | {NAME}', 'How the shop uses what you send through this website.', f'''<section class="band"><div class="in stack"><h1>Privacy</h1><p>If you send us a message, we use your name and contact details to answer it. We don’t sell them or add you to a marketing list.</p><p>This website has no ads and no visitor tracking. To have a message deleted, call {PHONE}.</p></div></section>''')
+page('thanks', f'Message sent | {NAME}', 'Your message was sent.', f'''<section class="band"><div class="in stack"><h1>Message sent</h1><p>Thanks. The shop will get back to you. Need an answer today? Calling is faster.</p><div class="row">{CALL}<a class="btn alt" href="shop.html">What we carry</a></div></div></section>''')
 page('404', f'Page not found | {NAME}', 'That page has moved.', f'''<section class="band"><div class="in stack"><h1>That page isn’t here</h1><p>The website was rebuilt, so some old links have moved. Looking for a ball? Call and ask.</p><div class="row">{CALL}<a class="btn alt" href="shop.html">What we carry</a></div></div></section>''')
 
 old = {'/home': '/', '/aboutustrps': '/about', '/servicetrps': '/services', '/contacttrps': '/contact', '/reserve-with-trps-today': '/contact',

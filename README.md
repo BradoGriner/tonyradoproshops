@@ -4,8 +4,8 @@
 - Ball list: put a square photo in `static/img/balls/` and add to `rack`: `{"brand":"","name":"","photo":"file.jpg","home":true}`. `home` puts it on the home page.
 - `showServicePrices`: true shows service prices. `showPrices`: false hides bag and accessory prices. Ball prices are never shown.
 - Honor Roll: add `["Name","300"]` to `honorRoll`. The page and menu link appear once there is at least one.
-- `formEndpoint`: empty means the form opens the visitor's email app. Put a form service URL here to send directly.
-- At launch set `"draft": false`. That removes the yellow strip and lets Google index the site.
+- The contact form uses Netlify Forms. Set the notification email in Netlify under Forms. If sending fails, it opens the visitor's email app.
+- `"draft": true` brings back the yellow draft strip and hides the site from Google.
 - `public/_redirects` sends the old page addresses to the new ones (Netlify and Cloudflare Pages format).
 - DNS: change only the website records (root and www). Leave the mail (MX, mail, TXT) records alone.
 

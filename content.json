@@ -1,5 +1,5 @@
 {
-  "draft": true,
+  "draft": false,
   "url": "https://tonyradosproshops.com",
   "name": "Tony Rado's Pro Shop",
   "phone": "856-234-3555",
@@ -9,7 +9,6 @@
   "state": "NJ",
   "maps": "https://www.google.com/maps/search/?api=1&query=Tony+Rado%27s+Pro+Shop+Laurel+Lanes+Maple+Shade+NJ",
   "instagram": "https://www.instagram.com/tonyradoproshopnj/",
-  "formEndpoint": "",
   "google": {
     "stars": "4.6",
     "reviews": 38,

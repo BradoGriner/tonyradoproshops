@@ -15,11 +15,19 @@ const form=document.getElementById('ask')
 if(form){
   const item=new URLSearchParams(location.search).get('item')
   if(item)form.elements.product.value=item.slice(0,120)
-  if(form.dataset.mail)form.addEventListener('submit',e=>{
+  form.addEventListener('submit',async e=>{
     e.preventDefault()
-    const v=n=>form.elements[n].value.trim()
-    location.href=`mailto:${form.dataset.mail}?subject=${encodeURIComponent('Do you have: '+v('product'))}&body=${encodeURIComponent(`${v('message')}\n\nName: ${v('name')}\nPhone: ${v('phone')}${v('email')?'\nEmail: '+v('email'):''}`)}`
-    document.getElementById('sent').textContent='Your email app should open with the message ready to send. If it doesn’t, please call the shop.'
+    const v=n=>form.elements[n].value.trim(),say=t=>document.getElementById('sent').textContent=t,b=form.querySelector('button')
+    b.disabled=true;say('Sending...')
+    try{
+      const r=await fetch('/thanks',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()})
+      if(!r.ok)throw 0
+      location.href='/thanks'
+    }catch{
+      b.disabled=false
+      say('That didn’t send. Your email app should open with the message ready instead. If it doesn’t, please call the shop.')
+      location.href=`mailto:${form.dataset.mail}?subject=${encodeURIComponent('Do you have: '+v('product'))}&body=${encodeURIComponent(`${v('message')}\n\nName: ${v('name')}\nPhone: ${v('phone')}${v('email')?'\nEmail: '+v('email'):''}`)}`
+    }
   })
 }
 }
