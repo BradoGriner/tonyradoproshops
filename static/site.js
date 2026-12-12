@@ -29,3 +29,13 @@ if(f){f.hidden=false;f.onclick=e=>{const b=e.target.closest('button');if(!b)retu
   for(const x of f.children)x.setAttribute('aria-pressed',x===b)
   for(const a of document.querySelectorAll('.rack article'))a.hidden=!!b.dataset.b&&a.dataset.b!==b.dataset.b}}
 }
+{
+const g=document.querySelector('.logos')
+if(g)g.onclick=e=>{const b=e.target.closest('button');if(!b)return
+  const n=b.dataset.b,m=document.getElementById('maker');let k=0
+  for(const x of g.children)x.setAttribute('aria-pressed',x===b)
+  for(const a of document.querySelectorAll('.rack article')){a.hidden=n?a.dataset.b!==n:!('home' in a.dataset);k+=!a.hidden}
+  document.getElementById('showing').textContent=n?n+(k?` (${k})`:''):'New on the wall'
+  document.getElementById('none').hidden=k>0
+  m.hidden=!n;if(n){m.href=b.dataset.link;m.textContent=`Visit ${n}’s website`}}
+}
