@@ -15,6 +15,7 @@ TEL = 'tel:+1' + re.sub(r'\D', '', PHONE)
 DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 WHERE = f"{c['street']}, {c['city']}, {c['state']} {c['zip']}"
 HONOR = bool(c['honorRoll'])
+SHOW = c['showPrices']
 
 def js(o): return json.dumps(o, ensure_ascii=False).replace('<', '\\u003c')
 def clock(s):
@@ -36,25 +37,27 @@ def hours(season, caption):
         when = f'{clock(v[0])} to {clock(v[1])}' if v else 'Closed'
         rows += f'<tr data-d="{" ".join(map(str, ds))}"><th scope="row">{label}</th><td>{when}</td></tr>'
     return f'<table data-s="{season}"><caption>{caption}</caption>{rows}</table>'
-def prices(items):
-    return '<ul class="list">' + ''.join(f'<li><span>{e(n)}</span><b>{e(p)}</b></li>' for n, p in items) + '</ul>'
+def prices(items, show=True):
+    return '<ul class="list">' + ''.join(f'<li><span>{e(n)}</span>' + (f'<b>{e(p)}</b>' if show else '') + '</li>' for n, p in items) + '</ul>'
 def brands(items):
     return '<ul class="brands">' + ''.join(
         f'<li><a href="{e(b["link"])}" target="_blank" rel="noopener"><img src="img/brands/{e(b["logo"])}" alt="" loading="lazy"><span>{e(b["name"])}</span></a></li>' for b in items) + '</ul>'
 def gear(items):
     return '<ul class="gear">' + ''.join(
-        f'<li><img src="img/gear/{e(g["photo"])}" alt="" loading="lazy"><span>{e(g["name"])}</span><b>{e(g["price"])}</b></li>' for g in items) + '</ul>'
-def rack_card(r):
-    img = f'<img src="img/{e(r["photo"])}" alt="{e(r["name"])} bowling ball" loading="lazy">' if r.get('photo') else ''
-    return f'<article>{img}<h3>{e(r["name"])}</h3><p><b>{e(r["price"])}</b> <span class="soft">Added {e(r["added"])}</span></p>{ask(r["name"])}</article>'
+        f'<li><img src="img/gear/{e(g["photo"])}" alt="" loading="lazy"><span>{e(g["name"])}</span>' + (f'<b>{e(g["price"])}</b>' if SHOW else '') + '</li>' for g in items) + '</ul>'
+def rack(items):
+    return '<div class="rack">' + ''.join(
+        f'<article><img src="img/balls/{e(r["photo"])}" width="440" height="440" alt="{e(r["brand"])} {e(r["name"])} bowling ball" loading="lazy">'
+        f'<p class="soft">{e(r["brand"])}</p><h3>{e(r["name"])}</h3>{ask(r["brand"] + " " + r["name"], "Ask about this ball")}</article>' for r in items) + '</div>'
 
 CALL = f'<a class="btn" href="{TEL}">Call {PHONE}</a>'
 SERVICES = '<ul class="list svc">' + ''.join(
-    f'<li><h3>{e(s["name"])}</h3><p class="soft">{e(s["text"])}</p><b>{e(s["price"] or "Call for price")}</b></li>' for s in c['services']) + '</ul>'
-PRICE_LIST = '<div class="plist">' + ''.join(f'<div><h2>{e(g["title"])}</h2>{prices(g["items"])}</div>' for g in c['priceList']) + '</div>'
+    f'<li><h3>{e(s["name"])}</h3><p class="soft">{e(s["text"])}</p>' + (f'<b>{e(s["price"])}</b>' if SHOW else '') + '</li>' for s in c['services']) + '</ul>'
+PRICE_LIST = '<div class="plist">' + ''.join(f'<div><h2>{e(g["title"])}</h2>{prices(g["items"], SHOW)}</div>' for g in c['priceList']) + '</div>'
 POLICY = '<div class="policy"><h2>Before you buy or drop off</h2>' + ''.join(f'<p>{e(p)}</p>' for p in c['policies']) + '</div>'
-RACK = '<div class="rack">' + ''.join(map(rack_card, c['rack'])) + '</div>' if c['rack'] else ''
-SIGN = '<section class="band sign"><p>Every ball price includes fitting, drilling and inserts.</p></section>'
+RACK = rack(c['rack']) if c['rack'] else ''
+HOME_RACK = rack([r for r in c['rack'] if r.get('home')])
+SIGN = '<section class="band sign"><p>Every ball price includes fitting and drilling.</p></section>'
 VISIT = f'''<section class="band navy"><div class="in two"><div class="stack"><h2>Come see us inside Laurel Lanes</h2><p class="soft">{WHERE}<br>Serving South Jersey and surrounding areas</p><div class="row">{CALL}<a class="btn alt" href="{MAPS}">Get directions</a></div></div><div class="stack" id="shop-hours">{hours('winter', 'Fall and winter hours')}{hours('summer', 'Summer hours, starting May 1')}</div></div></section>'''
 NAV = [('shop', 'What we carry'), ('services', 'Services'), ('about', 'About Tony')] + ([('honor-roll', 'Honor Roll')] if HONOR else []) + [('contact', 'Contact')]
 STORE = {'@context': 'https://schema.org', '@type': 'SportingGoodsStore', 'name': NAME, 'url': URL, 'telephone': PHONE, 'email': EMAIL,
@@ -66,7 +69,7 @@ def page(file, title, desc, body):
     robots = '<meta name="robots" content="noindex">' if c['draft'] or file == '404' else f'<link rel="canonical" href="{canon}">'
     base = '<base href="/">' if file == '404' else ''
     data = f'<script type="application/ld+json">{js(STORE)}</script>' if file == 'index' else ''
-    draft = '<div class="draft">Draft for Tony to review. Hours and product prices still need his OK.</div>' if c['draft'] else ''
+    draft = '<div class="draft">Draft for Tony to review. Hours still need his OK.</div>' if c['draft'] else ''
     menu = ''.join(f'<a href="{f}.html"{" aria-current=page" if f == file else ""}>{n}</a>' for f, n in NAV)
     (OUT / f'{file}.html').write_text(f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -82,11 +85,11 @@ def page(file, title, desc, body):
 ''', encoding='utf-8')
 
 g = c['google']
-new_rack = f'<section class="band"><div class="in stack"><h2>New on the rack</h2>{RACK}</div></section>' if RACK else ''
+new_rack = f'<section class="band"><div class="in stack"><h2>On the wall now</h2>{HOME_RACK}<a class="btn" href="shop.html">See all the balls</a></div></section>' if RACK else ''
 page('index', f'{NAME} | Bowling balls and drilling in Maple Shade, NJ', 'Bowling balls, custom drilling, bags, shoes and repairs inside Laurel Lanes in Maple Shade, NJ. IBPSIA Advanced Certified.', f'''
 <section class="hero"><div class="stack"><h1>Tony Rado’s Pro Shop</h1><p><b>Every season starts at Tony Rado’s.</b> Bowling balls fitted and drilled to your hand, inside Laurel Lanes in Maple Shade.</p><div class="row">{CALL}{ask()}</div><p>{g['stars']} stars from {g['reviews']} Google reviews, {g['asOf']}</p></div><img src="img/wall.jpg" srcset="img/wall-small.jpg 1000w, img/wall.jpg 2000w" sizes="(max-width:800px) 100vw, 58vw" width="2000" height="1500" fetchpriority="high" alt="Four shelves of bowling balls on the wall at the pro shop"></section>
 {SIGN}{new_rack}
-<section class="band"><div class="in stack"><h2>What Tony can do for your game</h2>{SERVICES}<a class="btn alt" href="services.html">See all prices</a></div></section>
+<section class="band"><div class="in stack"><h2>What Tony can do for your game</h2>{SERVICES}<a class="btn alt" href="services.html">See all services</a></div></section>
 <section class="band navy"><div class="in two mid"><img class="tony" src="img/tony.jpg" width="293" height="370" loading="lazy" alt="Tony Rado at the pro shop counter"><div class="stack"><div class="fact">40+ years</div><h2>Serving New Jersey and Pennsylvania bowlers</h2><p class="soft">Tony is IBPSIA Advanced Certified and the house pro at Laurel Lanes.</p><a class="btn alt" href="about.html">More about Tony</a></div></div></section>
 <section class="band"><div class="in stack"><h2>The brands you bowl with</h2>{brands(c['ballBrands'])}<p class="soft">Looking for a certain ball? Call, or send us the name and we’ll tell you if it’s on the wall.</p><div class="row"><a class="btn" href="shop.html">See what we carry</a>{ask()}</div></div></section>
 {VISIT}''')
@@ -94,14 +97,14 @@ page('index', f'{NAME} | Bowling balls and drilling in Maple Shade, NJ', 'Bowlin
 page('shop', f'What we carry: balls, bags, shoes and accessories | {NAME}', 'Bowling balls, bags, shoes and accessories at the pro shop inside Laurel Lanes, Maple Shade, NJ. Call or ask if we have it.', f'''
 <section class="band"><div class="in two mid"><div class="stack"><h1>What we carry</h1><p>The wall changes, so the quickest way to find out what’s here is to call or ask. We don’t sell online. Come in, get fitted, and have your ball drilled to your hand.</p><div class="row">{CALL}{ask()}</div></div><img class="wide" src="img/bags.jpg" alt="Bowling bags lined up below the ball wall"></div></section>
 {SIGN}
-<section class="band"><div class="in stack"><h2>{'New on the rack' if RACK else 'Bowling balls'}</h2>{RACK}{brands(c['ballBrands'])}</div></section>
+<section class="band"><div class="in stack"><h2>Bowling balls</h2>{RACK}<h2 class="gap">Brands we carry</h2>{brands(c['ballBrands'])}</div></section>
 <section class="band pale"><div class="in stack"><h2>Bags</h2>{gear(c['bags'])}<p class="soft">Many come in more colors. Ask what’s in.</p></div></section>
 <section class="band"><div class="in stack"><h2>Accessories</h2>{gear(c['accessories'])}<p class="soft">There’s a lot more in the shop.</p></div></section>
 <section class="band pale"><div class="in stack"><h2>Shoes</h2>{brands(c['shoeBrands'])}<p class="soft">Call with your size to order a pair.</p>{ask('Bowling shoes', 'Ask about shoes')}</div></section>
 {VISIT}''')
 
-page('services', f'Ball drilling, resurfacing, grips and lessons | {NAME}', 'Prices for ball drilling, plugging, resurfacing, grips and lessons from an IBPSIA Advanced Certified pro in Maple Shade, NJ.', f'''
-<section class="band"><div class="in stack"><h1>Services</h1><p>Getting a new ball drilled, or fixing up one you have? Here’s what the shop charges.</p>{PRICE_LIST}{POLICY}<div class="row">{CALL}{ask('', 'Send a question')}</div></div></section>{SIGN}{VISIT}''')
+page('services', f'Ball drilling, resurfacing, grips and lessons | {NAME}', 'Ball drilling, plugging, resurfacing, grips and lessons from an IBPSIA Advanced Certified pro in Maple Shade, NJ.', f'''
+<section class="band"><div class="in stack"><h1>Services</h1><p>Getting a new ball drilled, or fixing up one you have? Here’s what the shop does. Call for a price.</p>{PRICE_LIST}{POLICY}<div class="row">{CALL}{ask('', 'Send a question')}</div></div></section>{SIGN}{VISIT}''')
 
 page('about', f'About Tony Rado, house pro at Laurel Lanes | {NAME}', 'Tony Rado is the IBPSIA Advanced Certified house pro at Laurel Lanes. His shop has served New Jersey and Pennsylvania bowlers for over 40 years.', f'''
 <section class="band navy"><div class="in two mid"><div class="stack"><h1>About Tony</h1><p>Tony Rado’s Pro Shop has served bowlers in New Jersey and Pennsylvania for over 40 years. Tony is the house pro at Laurel Lanes in Maple Shade.</p><p>He is IBPSIA Advanced Certified. IBPSIA is the trade association for bowling pro shops.</p>{CALL}</div><img class="tony" src="img/tony.jpg" width="293" height="370" alt="Tony Rado at the pro shop counter"></div></section>

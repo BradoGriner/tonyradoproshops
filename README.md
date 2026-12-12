@@ -1,7 +1,8 @@
 # Tony Rado's Pro Shop website
 
 - Edit `content.json` (hours, prices, rack, Honor Roll), then run `python3 build.py`. The finished site is in `public/`.
-- New ball: put its photo in `static/img/` and add to `rack`: `{"name":"","price":"","added":"December 12, 2026","photo":"file.jpg"}`
+- Ball list: put a square photo in `static/img/balls/` and add to `rack`: `{"brand":"","name":"","photo":"file.jpg","home":true}`. `home` puts it on the home page.
+- `showPrices`: false hides every price on the site. Prices stay in `content.json`.
 - Honor Roll: add `["Name","300"]` to `honorRoll`. The page and menu link appear once there is at least one.
 - `formEndpoint`: empty means the form opens the visitor's email app. Put a form service URL here to send directly.
 - At launch set `"draft": false`. That removes the yellow strip and lets Google index the site.

@@ -104,7 +104,74 @@
       "price": "$50 per half hour"
     }
   ],
-  "rack": [],
+  "rack": [
+    {
+      "brand": "Motiv",
+      "name": "Nebula",
+      "photo": "motiv-nebula.jpg",
+      "home": true
+    },
+    {
+      "brand": "Hammer",
+      "name": "Zero Mercy Solid",
+      "photo": "hammer-zero-mercy-solid.jpg",
+      "home": true
+    },
+    {
+      "brand": "Storm",
+      "name": "Equinox Solid",
+      "photo": "storm-equinox-solid.jpg",
+      "home": true
+    },
+    {
+      "brand": "Hammer",
+      "name": "Black Widow Tour V1",
+      "photo": "hammer-black-widow-tour-v1.jpg",
+      "home": true
+    },
+    {
+      "brand": "Hammer",
+      "name": "Zero Mercy Pearl",
+      "photo": "hammer-zero-mercy-pearl.jpg",
+      "home": false
+    },
+    {
+      "brand": "Hammer",
+      "name": "Black Urethane",
+      "photo": "hammer-black-urethane.jpg",
+      "home": false
+    },
+    {
+      "brand": "Hammer",
+      "name": "Black Widow 3.0",
+      "photo": "hammer-black-widow-3-0.jpg",
+      "home": false
+    },
+    {
+      "brand": "Hammer",
+      "name": "Black Widow 2.0 Hybrid",
+      "photo": "hammer-black-widow-2-0-hybrid.jpg",
+      "home": false
+    },
+    {
+      "brand": "Motiv",
+      "name": "Venom",
+      "photo": "motiv-venom.jpg",
+      "home": false
+    },
+    {
+      "brand": "Hammer",
+      "name": "Purple Urethane",
+      "photo": "hammer-purple-urethane.jpg",
+      "home": false
+    },
+    {
+      "brand": "Roto Grip",
+      "name": "Gem",
+      "photo": "roto-grip-gem.jpg",
+      "home": false
+    }
+  ],
   "ballBrands": [
     {
       "name": "Storm",
@@ -356,5 +423,6 @@
   "policies": [
     "Custom drilled balls can’t be returned, except for a manufacturer defect.",
     "The shop is not responsible for balls left over 30 days."
-  ]
+  ],
+  "showPrices": false
 }
