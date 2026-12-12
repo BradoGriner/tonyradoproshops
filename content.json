@@ -106,28 +106,231 @@
   ],
   "rack": [
     {
+      "brand": "Storm",
+      "name": "Clear Storm Pink PWBA",
+      "released": "2026-12-18",
+      "photo": "storm-clear-storm-pink-pwba.jpg",
+      "home": false
+    },
+    {
+      "brand": "Storm",
+      "name": "Pitch Black 78",
+      "released": "2026-12-18",
+      "photo": "storm-pitch-black-78.jpg",
+      "home": false
+    },
+    {
+      "brand": "Track",
+      "name": "Blazing Heat",
+      "released": "2026-12-10",
+      "photo": "track-blazing-heat.jpg",
+      "home": false
+    },
+    {
+      "brand": "DV8",
+      "name": "Egomaniac",
+      "released": "2026-12-10",
+      "photo": "dv8-egomaniac.jpg",
+      "home": true
+    },
+    {
+      "brand": "Brunswick",
+      "name": "Danger Zone Steel Blue",
+      "released": "2026-12-10",
+      "photo": "brunswick-danger-zone-steel-blue.jpg",
+      "home": false
+    },
+    {
+      "brand": "Roto Grip",
+      "name": "Unit",
+      "released": "2026-12-04",
+      "photo": "roto-grip-unit.jpg",
+      "home": true
+    },
+    {
+      "brand": "Motiv",
+      "name": "Orion Nebula",
+      "released": "2026-11-25",
+      "photo": "motiv-orion-nebula.jpg",
+      "home": true
+    },
+    {
+      "brand": "Ebonite",
+      "name": "Go Time",
+      "released": "2026-11-19",
+      "photo": "ebonite-go-time.jpg",
+      "home": false
+    },
+    {
+      "brand": "Hammer",
+      "name": "Blacklist",
+      "released": "2026-11-19",
+      "photo": "hammer-blacklist.jpg",
+      "home": true
+    },
+    {
+      "brand": "Hammer",
+      "name": "Reckoning",
+      "released": "2026-11-19",
+      "photo": "hammer-reckoning.jpg",
+      "home": true
+    },
+    {
+      "brand": "Storm",
+      "name": "Ion Pro Pearl",
+      "released": "2026-11-06",
+      "photo": "storm-ion-pro-pearl.jpg",
+      "home": true
+    },
+    {
+      "brand": "Track",
+      "name": "Synthesis Prime",
+      "released": "2026-10-22",
+      "photo": "track-synthesis-prime.jpg",
+      "home": false
+    },
+    {
+      "brand": "DV8",
+      "name": "Smooth Criminal",
+      "released": "2026-10-22",
+      "photo": "dv8-smooth-criminal.jpg",
+      "home": false
+    },
+    {
+      "brand": "DV8",
+      "name": "Outsider",
+      "released": "2026-10-22",
+      "photo": "dv8-outsider.jpg",
+      "home": false
+    },
+    {
+      "brand": "Radical",
+      "name": "Vexed Variant",
+      "released": "2026-10-22",
+      "photo": "radical-vexed-variant.jpg",
+      "home": false
+    },
+    {
+      "brand": "Brunswick",
+      "name": "Purple Rhino Pro",
+      "released": "2026-10-22",
+      "photo": "brunswick-purple-rhino-pro.jpg",
+      "home": false
+    },
+    {
+      "brand": "Brunswick",
+      "name": "Strategy Logic",
+      "released": "2026-10-22",
+      "photo": "brunswick-strategy-logic.jpg",
+      "home": false
+    },
+    {
+      "brand": "Motiv",
+      "name": "Raptor Pursuit",
+      "released": "2026-10-21",
+      "photo": "motiv-raptor-pursuit.jpg",
+      "home": true
+    },
+    {
+      "brand": "Roto Grip",
+      "name": "Perfect Gem",
+      "released": "2026-10-02",
+      "photo": "roto-grip-perfect-gem.jpg",
+      "home": true
+    },
+    {
+      "brand": "900 Global",
+      "name": "Portal",
+      "released": "2026-10-02",
+      "photo": "900-global-portal.jpg",
+      "home": false
+    },
+    {
+      "brand": "Motiv",
+      "name": "Frenzy Red/Black",
+      "released": "2026-09-30",
+      "photo": "motiv-frenzy-red-black.jpg",
+      "home": false
+    },
+    {
+      "brand": "Motiv",
+      "name": "Frenzy Blue/Teal",
+      "released": "2026-09-30",
+      "photo": "motiv-frenzy-blue-teal.jpg",
+      "home": false
+    },
+    {
+      "brand": "Ebonite",
+      "name": "Turbo X Pearl",
+      "released": "2026-09-17",
+      "photo": "ebonite-turbo-x-pearl.jpg",
+      "home": false
+    },
+    {
+      "brand": "Ebonite",
+      "name": "The Great One",
+      "released": "2026-09-17",
+      "photo": "ebonite-the-great-one.jpg",
+      "home": false
+    },
+    {
+      "brand": "Hammer",
+      "name": "Black Widow Spare+",
+      "released": "2026-09-17",
+      "photo": "hammer-black-widow-spare.jpg",
+      "home": false
+    },
+    {
+      "brand": "Hammer",
+      "name": "Zero Mercy Tour",
+      "released": "2026-09-17",
+      "photo": "hammer-zero-mercy-tour.jpg",
+      "home": false
+    },
+    {
+      "brand": "Hammer",
+      "name": "Zero Mercy Hybrid",
+      "released": "2026-09-17",
+      "photo": "hammer-zero-mercy-hybrid.jpg",
+      "home": false
+    },
+    {
+      "brand": "Motiv",
+      "name": "Forge Fuel",
+      "released": "2026-09-16",
+      "photo": "motiv-forge-fuel.jpg",
+      "home": false
+    },
+    {
+      "brand": "Storm",
+      "name": "Equinox Hybrid",
+      "released": "2026-09-04",
+      "photo": "storm-equinox-hybrid.jpg",
+      "home": false
+    },
+    {
       "brand": "Motiv",
       "name": "Nebula",
       "photo": "motiv-nebula.jpg",
-      "home": true
+      "home": false
     },
     {
       "brand": "Hammer",
       "name": "Zero Mercy Solid",
       "photo": "hammer-zero-mercy-solid.jpg",
-      "home": true
+      "home": false
     },
     {
       "brand": "Storm",
       "name": "Equinox Solid",
       "photo": "storm-equinox-solid.jpg",
-      "home": true
+      "home": false
     },
     {
       "brand": "Hammer",
       "name": "Black Widow Tour V1",
       "photo": "hammer-black-widow-tour-v1.jpg",
-      "home": true
+      "home": false
     },
     {
       "brand": "Hammer",
@@ -424,217 +627,5 @@
     "Custom drilled balls can’t be returned, except for a manufacturer defect.",
     "The shop is not responsible for balls left over 30 days."
   ],
-  "showPrices": false,
-  "newReleases": [
-    {
-      "brand": "Storm",
-      "name": "Clear Storm Pink PWBA",
-      "released": "2026-12-18",
-      "photo": "storm-clear-storm-pink-pwba.jpg",
-      "home": false
-    },
-    {
-      "brand": "Storm",
-      "name": "Pitch Black 78",
-      "released": "2026-12-18",
-      "photo": "storm-pitch-black-78.jpg",
-      "home": false
-    },
-    {
-      "brand": "Track",
-      "name": "Blazing Heat",
-      "released": "2026-12-10",
-      "photo": "track-blazing-heat.jpg",
-      "home": false
-    },
-    {
-      "brand": "DV8",
-      "name": "Egomaniac",
-      "released": "2026-12-10",
-      "photo": "dv8-egomaniac.jpg",
-      "home": false
-    },
-    {
-      "brand": "Brunswick",
-      "name": "Danger Zone Steel Blue",
-      "released": "2026-12-10",
-      "photo": "brunswick-danger-zone-steel-blue.jpg",
-      "home": false
-    },
-    {
-      "brand": "Roto Grip",
-      "name": "Unit",
-      "released": "2026-12-04",
-      "photo": "roto-grip-unit.jpg",
-      "home": false
-    },
-    {
-      "brand": "Motiv",
-      "name": "Orion Nebula",
-      "released": "2026-11-25",
-      "photo": "motiv-orion-nebula.jpg",
-      "home": true
-    },
-    {
-      "brand": "Radical",
-      "name": "Intel Recon Hybrid",
-      "released": "2026-11-19",
-      "photo": "radical-intel-recon-hybrid.jpg",
-      "home": false
-    },
-    {
-      "brand": "Ebonite",
-      "name": "Go Time",
-      "released": "2026-11-19",
-      "photo": "ebonite-go-time.jpg",
-      "home": false
-    },
-    {
-      "brand": "Hammer",
-      "name": "Blacklist",
-      "released": "2026-11-19",
-      "photo": "hammer-blacklist.jpg",
-      "home": true
-    },
-    {
-      "brand": "Hammer",
-      "name": "Reckoning",
-      "released": "2026-11-19",
-      "photo": "hammer-reckoning.jpg",
-      "home": false
-    },
-    {
-      "brand": "Storm",
-      "name": "Ion Pro Pearl",
-      "released": "2026-11-06",
-      "photo": "storm-ion-pro-pearl.jpg",
-      "home": true
-    },
-    {
-      "brand": "Track",
-      "name": "Synthesis Prime",
-      "released": "2026-10-22",
-      "photo": "track-synthesis-prime.jpg",
-      "home": false
-    },
-    {
-      "brand": "DV8",
-      "name": "Smooth Criminal",
-      "released": "2026-10-22",
-      "photo": "dv8-smooth-criminal.jpg",
-      "home": false
-    },
-    {
-      "brand": "DV8",
-      "name": "Outsider",
-      "released": "2026-10-22",
-      "photo": "dv8-outsider.jpg",
-      "home": false
-    },
-    {
-      "brand": "Radical",
-      "name": "Vexed Variant",
-      "released": "2026-10-22",
-      "photo": "radical-vexed-variant.jpg",
-      "home": false
-    },
-    {
-      "brand": "Brunswick",
-      "name": "Purple Rhino Pro",
-      "released": "2026-10-22",
-      "photo": "brunswick-purple-rhino-pro.jpg",
-      "home": false
-    },
-    {
-      "brand": "Brunswick",
-      "name": "Strategy Logic",
-      "released": "2026-10-22",
-      "photo": "brunswick-strategy-logic.jpg",
-      "home": false
-    },
-    {
-      "brand": "Motiv",
-      "name": "Raptor Pursuit",
-      "released": "2026-10-21",
-      "photo": "motiv-raptor-pursuit.jpg",
-      "home": false
-    },
-    {
-      "brand": "Roto Grip",
-      "name": "Perfect Gem",
-      "released": "2026-10-02",
-      "photo": "roto-grip-perfect-gem.jpg",
-      "home": true
-    },
-    {
-      "brand": "900 Global",
-      "name": "Portal",
-      "released": "2026-10-02",
-      "photo": "900-global-portal.jpg",
-      "home": false
-    },
-    {
-      "brand": "Motiv",
-      "name": "Frenzy Red/Black",
-      "released": "2026-09-30",
-      "photo": "motiv-frenzy-red-black.jpg",
-      "home": false
-    },
-    {
-      "brand": "Motiv",
-      "name": "Frenzy Blue/Teal",
-      "released": "2026-09-30",
-      "photo": "motiv-frenzy-blue-teal.jpg",
-      "home": false
-    },
-    {
-      "brand": "Ebonite",
-      "name": "Turbo X Pearl",
-      "released": "2026-09-17",
-      "photo": "ebonite-turbo-x-pearl.jpg",
-      "home": false
-    },
-    {
-      "brand": "Ebonite",
-      "name": "The Great One",
-      "released": "2026-09-17",
-      "photo": "ebonite-the-great-one.jpg",
-      "home": false
-    },
-    {
-      "brand": "Hammer",
-      "name": "Black Widow Spare+",
-      "released": "2026-09-17",
-      "photo": "hammer-black-widow-spare.jpg",
-      "home": false
-    },
-    {
-      "brand": "Hammer",
-      "name": "Zero Mercy Tour",
-      "released": "2026-09-17",
-      "photo": "hammer-zero-mercy-tour.jpg",
-      "home": false
-    },
-    {
-      "brand": "Hammer",
-      "name": "Zero Mercy Hybrid",
-      "released": "2026-09-17",
-      "photo": "hammer-zero-mercy-hybrid.jpg",
-      "home": false
-    },
-    {
-      "brand": "Motiv",
-      "name": "Forge Fuel",
-      "released": "2026-09-16",
-      "photo": "motiv-forge-fuel.jpg",
-      "home": false
-    },
-    {
-      "brand": "Storm",
-      "name": "Equinox Hybrid",
-      "released": "2026-09-04",
-      "photo": "storm-equinox-hybrid.jpg",
-      "home": false
-    }
-  ]
+  "showPrices": false
 }

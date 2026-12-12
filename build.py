@@ -52,7 +52,7 @@ def when(r):
     return f'<p class="soft rel" data-d="{d}">{d:%B} {d.year}</p>'
 def rack(items):
     return '<div class="rack">' + ''.join(
-        f'<article><img src="img/balls/{e(r["photo"])}" width="440" height="440" alt="{e(r["brand"])} {e(r["name"])} bowling ball" loading="lazy">'
+        f'<article data-b="{e(r["brand"])}"><img src="img/balls/{e(r["photo"])}" width="440" height="440" alt="{e(r["brand"])} {e(r["name"])} bowling ball" loading="lazy">'
         f'<p class="soft">{e(r["brand"])}</p><h3>{e(r["name"])}</h3>{when(r)}{ask(r["brand"] + " " + r["name"], "Ask about this ball")}</article>' for r in items) + '</div>'
 
 CALL = f'<a class="btn" href="{TEL}">Call {PHONE}</a>'
@@ -62,8 +62,7 @@ PRICE_LIST = '<div class="plist">' + ''.join(f'<div><h2>{e(g["title"])}</h2>{pri
 POLICY = '<div class="policy"><h2>Before you buy or drop off</h2>' + ''.join(f'<p>{e(p)}</p>' for p in c['policies']) + '</div>'
 RACK = rack(c['rack']) if c['rack'] else ''
 HOME_RACK = rack([r for r in c['rack'] if r.get('home')])
-NEW = rack(c['newReleases'])
-NEW_HOME = rack([r for r in c['newReleases'] if r.get('home')])
+FILTER = '<div class="filter" hidden><button aria-pressed="true" data-b="">All</button>' + ''.join(f'<button aria-pressed="false" data-b="{e(b)}">{e(b)}</button>' for b in sorted({r['brand'] for r in c['rack']})) + '</div>'
 SIGN = '<section class="band sign"><p>Every ball price includes fitting and drilling.</p></section>'
 VISIT = f'''<section class="band navy"><div class="in two"><div class="stack"><h2>Come see us inside Laurel Lanes</h2><p class="soft">{WHERE}<br>Serving South Jersey and surrounding areas</p><div class="row">{CALL}<a class="btn alt" href="{MAPS}">Get directions</a></div></div><div class="stack" id="shop-hours">{hours('winter', 'Fall and winter hours')}{hours('summer', 'Summer hours, starting May 1')}</div></div></section>'''
 NAV = [('shop', 'What we carry'), ('services', 'Services'), ('about', 'About Tony')] + ([('honor-roll', 'Honor Roll')] if HONOR else []) + [('contact', 'Contact')]
@@ -92,11 +91,10 @@ def page(file, title, desc, body):
 ''', encoding='utf-8')
 
 g = c['google']
-new_rack = f'<section class="band"><div class="in stack"><h2>On the wall now</h2>{HOME_RACK}<a class="btn" href="shop.html">See all the balls</a></div></section>' if RACK else ''
+new_rack = f'<section class="band"><div class="in stack"><h2>New on the wall</h2>{HOME_RACK}<a class="btn" href="shop.html">See all the balls</a></div></section>' if RACK else ''
 page('index', f'{NAME} | Bowling balls and drilling in Maple Shade, NJ', 'Bowling balls, custom drilling, bags, shoes and repairs inside Laurel Lanes in Maple Shade, NJ. IBPSIA Advanced Certified.', f'''
 <section class="hero"><div class="stack"><h1>Tony Rado’s Pro Shop</h1><p><b>Every season starts at Tony Rado’s.</b> Bowling balls fitted and drilled to your hand, inside Laurel Lanes in Maple Shade.</p><div class="row">{CALL}{ask()}</div><p>{g['stars']} stars from {g['reviews']} Google reviews, {g['asOf']}</p></div><img src="img/wall.jpg" srcset="img/wall-small.jpg 1000w, img/wall.jpg 2000w" sizes="(max-width:800px) 100vw, 58vw" width="2000" height="1500" fetchpriority="high" alt="Four shelves of bowling balls on the wall at the pro shop"></section>
-{SIGN}
-<section class="band"><div class="in stack"><h2>New releases</h2><p class="soft">The newest balls from the makers. Ask Tony what’s in and what he can order.</p>{NEW_HOME}<a class="btn" href="shop.html#new">See all the new releases</a></div></section>{new_rack}
+{SIGN}{new_rack}
 <section class="band"><div class="in stack"><h2>What Tony can do for your game</h2>{SERVICES}<a class="btn alt" href="services.html">See all services</a></div></section>
 <section class="band navy"><div class="in two mid"><img class="tony" src="img/tony.jpg" width="293" height="370" loading="lazy" alt="Tony Rado at the pro shop counter"><div class="stack"><div class="fact">40+ years</div><h2>Serving New Jersey and Pennsylvania bowlers</h2><p class="soft">Tony is IBPSIA Advanced Certified and the house pro at Laurel Lanes.</p><a class="btn alt" href="about.html">More about Tony</a></div></div></section>
 <section class="band"><div class="in stack"><h2>The brands you bowl with</h2>{brands(c['ballBrands'])}<p class="soft">Looking for a certain ball? Call, or send us the name and we’ll tell you if it’s on the wall.</p><div class="row"><a class="btn" href="shop.html">See what we carry</a>{ask()}</div></div></section>
@@ -105,7 +103,7 @@ page('index', f'{NAME} | Bowling balls and drilling in Maple Shade, NJ', 'Bowlin
 page('shop', f'What we carry: balls, bags, shoes and accessories | {NAME}', 'Bowling balls, bags, shoes and accessories at the pro shop inside Laurel Lanes, Maple Shade, NJ. Call or ask if we have it.', f'''
 <section class="band"><div class="in two mid"><div class="stack"><h1>What we carry</h1><p>The wall changes, so the quickest way to find out what’s here is to call or ask. We don’t sell online. Come in, get fitted, and have your ball drilled to your hand.</p><div class="row">{CALL}{ask()}</div></div><img class="wide" src="img/bags.jpg" alt="Bowling bags lined up below the ball wall"></div></section>
 {SIGN}
-<section class="band"><div class="in stack"><h2>On the wall now</h2>{RACK}<h2 class="gap" id="new">New releases</h2><p class="soft">Everything new since September 2026 from the brands below. Ask Tony what’s in and what he can order.</p>{NEW}<h2 class="gap">Brands we carry</h2>{brands(c['ballBrands'])}</div></section>
+<section class="band"><div class="in stack"><h2>Bowling balls</h2><p class="soft">What Tony carries right now, newest first.</p>{FILTER}{RACK}<h2 class="gap">Brands we carry</h2>{brands(c['ballBrands'])}</div></section>
 <section class="band pale"><div class="in stack"><h2>Bags</h2>{gear(c['bags'])}<p class="soft">Many come in more colors. Ask what’s in.</p></div></section>
 <section class="band"><div class="in stack"><h2>Accessories</h2>{gear(c['accessories'])}<p class="soft">There’s a lot more in the shop.</p></div></section>
 <section class="band pale"><div class="in stack"><h2>Shoes</h2>{brands(c['shoeBrands'])}<p class="soft">Call with your size to order a pair.</p>{ask('Bowling shoes', 'Ask about shoes')}</div></section>

@@ -15,4 +15,4 @@ brands, 40+ years and certification wording, whether he does one-on-one lessons,
 Bag and accessory photos live in `static/img/gear/`, brand logos in `static/img/brands/`. Brand names, logos and links are in `content.json`.
 Brand logos belong to their makers. Have Tony confirm he's a dealer for each brand shown before launch.
 
-New releases are in `newReleases` in `content.json` (`released` is the maker's date; `home` shows it on the home page). When Tony has one in stock, copy it to `rack`.
+In `rack`, `released` is the maker’s date (optional). A ball with a future date shows “Comes out ...” until that day.

@@ -23,3 +23,9 @@ if(form){
   })
 }
 }
+{
+const f=document.querySelector('.filter')
+if(f){f.hidden=false;f.onclick=e=>{const b=e.target.closest('button');if(!b)return
+  for(const x of f.children)x.setAttribute('aria-pressed',x===b)
+  for(const a of document.querySelectorAll('.rack article'))a.hidden=!!b.dataset.b&&a.dataset.b!==b.dataset.b}}
+}
