@@ -10,6 +10,7 @@ const f=s=>{let[h,m]=s.split(':').map(Number);return(h%12||12)+(m?':'+String(m).
 const el=document.getElementById('today')
 el.textContent=!t?'Closed today':hm<t[0]?`Open today ${f(t[0])} to ${f(t[1])}`:hm<t[1]?`Open now until ${f(t[1])}`:'Closed for the night'
 document.querySelector(`table[data-s="${summer?'summer':'winter'}"] tr[data-d~="${day}"]`)?.classList.add('now')
+for(const x of document.querySelectorAll('.rel')){const d=x.dataset.d;if(d>`${p.year}-${md}`)x.textContent='Comes out '+new Date(d+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric'})}
 const form=document.getElementById('ask')
 if(form){
   const item=new URLSearchParams(location.search).get('item')
