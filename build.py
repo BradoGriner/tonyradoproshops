@@ -87,7 +87,7 @@ def page(file, title, desc, body):
 {base}<link rel="icon" href="img/icon.png"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">{data}</head><body>
 {draft}
 <div class="top"><div class="in"><span id="today">Inside Laurel Lanes</span><nav aria-label="Quick links"><a href="{TEL}">{PHONE}</a><a href="{MAPS}">Directions</a></nav></div></div>
-<header><div class="in"><a href="index.html"><img src="img/logo.png" width="320" height="220" alt="{e(NAME)}, home"></a><nav aria-label="Main">{menu}</nav></div></header>
+<header><div class="in"><a class="home" href="index.html" title="Go to the home page"><img src="img/logo.png" width="320" height="220" alt="{e(NAME)}, home"></a><nav aria-label="Main">{menu}</nav></div></header>
 <main>{body}</main>
 <footer><div class="in"><div><b>{e(NAME)}</b><br>Inside Laurel Lanes<br>{WHERE}</div><div><a href="{TEL}">{PHONE}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a><br><a href="{c['instagram']}">Instagram</a></div><div><a href="privacy.html">Privacy</a><br><a href="https://brandon-griner.com">Website by Brandon Griner</a></div></div></footer>
 <script type="application/json" id="hours">{js(c['hours'])}</script><script src="site.js"></script></body></html>
@@ -105,7 +105,7 @@ page('index', f'{NAME} | Bowling balls and drilling in Maple Shade, NJ', 'Bowlin
 {VISIT}''')
 
 page('shop', f'Bowling balls from Storm, Hammer, Motiv and more | {NAME}', 'Bowling balls on the wall at the pro shop inside Laurel Lanes, Maple Shade, NJ, fitted and drilled to your hand. Call or ask if we have it.', f'''
-<section class="band"><div class="in two mid"><div class="stack"><h1>Bowling balls</h1><p>The wall changes, so the quickest way to find out what’s here is to call or ask. We don’t sell online. Come in, get fitted, and have your ball drilled to your hand.</p><div class="row">{CALL}{ask()}</div></div><img class="wide" src="img/wall-small.jpg" alt="Four shelves of bowling balls on the wall at the pro shop"></div></section>
+<section class="band"><div class="in two mid"><div class="stack"><h1>Bowling balls</h1><p>The wall changes, so the quickest way to find out what’s here is to call or ask. We don’t sell online. Come in, get fitted, and have your ball drilled to your hand.</p><div class="row">{CALL}{ask()}</div></div><img class="wide" src="img/shop-balls.jpg" alt="Four shelves of bowling balls on the wall at the pro shop"></div></section>
 {SIGN}
 <section class="band"><div class="in stack"><h2>On the wall</h2><p class="soft">What Tony has, newest first. Looking for another one? Call and ask what he can order.</p>{FILTER}{RACK}<h2 class="gap">Brands we carry</h2>{brands(c['ballBrands'])}<p>Need something to carry it in? <a href="gear.html">See bags, shoes and accessories</a>.</p></div></section>
 {VISIT}''')
