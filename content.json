@@ -1,0 +1,41 @@
+{
+  "draft": true,
+  "url": "https://tonyradosproshops.com",
+  "name": "Tony Rado's Pro Shop",
+  "phone": "856-234-3555",
+  "email": "trado614@aol.com",
+  "street": "2825 Route 73 South",
+  "city": "Maple Shade",
+  "state": "NJ",
+  "maps": "https://www.google.com/maps/search/?api=1&query=Tony+Rado%27s+Pro+Shop+Laurel+Lanes+Maple+Shade+NJ",
+  "instagram": "https://www.instagram.com/tonyradoproshopnj/",
+  "formEndpoint": "",
+  "google": { "stars": "4.6", "reviews": 38, "asOf": "December 2026" },
+  "hours": {
+    "summerStart": "05-01",
+    "summerEnd": "08-31",
+    "sundayEnds": "01-01",
+    "winter": [["09:00","12:00"],["15:00","20:30"],["15:00","20:30"],["15:00","20:30"],["15:00","20:30"],["15:00","18:00"],["11:00","15:00"]],
+    "summer": [null,["16:00","20:00"],["16:00","20:00"],["16:00","20:00"],["16:00","20:00"],["16:00","20:00"],["12:00","15:00"]]
+  },
+  "services": [
+    { "name": "Fitting and drilling", "text": "Your ball is drilled to your hand, your style and the lanes you bowl on.", "price": "" },
+    { "name": "Plug and redrill", "text": "Changed your grip, or bought a used ball? The old holes are filled and redrilled to fit you.", "price": "" },
+    { "name": "Resurfacing and polishing", "text": "Sanding and polishing to bring back the surface and keep the hook consistent.", "price": "" },
+    { "name": "Grips and inserts", "text": "New finger and thumb inserts for a comfortable, secure hold.", "price": "" },
+    { "name": "Lessons and coaching", "text": "One-on-one help with your technique. Call to set up a time.", "price": "" }
+  ],
+  "rack": [],
+  "ballBrands": ["Storm","Roto Grip","900 Global","Hammer","Motiv","Brunswick","Radical","Ebonite","Columbia 300","Track","DV8"],
+  "shoeBrands": ["Brunswick","Dexter","KR Strikeforce"],
+  "bags": [
+    ["BSI Dash single","$89.95"],["BSI Dash double","$124.95"],["BSI Dash triple","$169.95"],
+    ["Vise clear triple","$109.95"],["KR Strikeforce triple","$229.95"],["Brunswick Edge double","$59.95"],
+    ["Storm single","$44.95"],["Storm patterned single","$44.95"],["Brunswick single","$44.95"]
+  ],
+  "accessories": [
+    ["Master slide","$20"],["Vise performance tape","$15"],["Genesis See Saw","$10"],["Master skin patch","$7"],
+    ["KR Strikeforce grip ball","$15"],["KR Strikeforce glove","$15"],["Microfiber towel","$15"],["Shammy","$20"]
+  ],
+  "honorRoll": []
+}

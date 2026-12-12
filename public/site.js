@@ -1,0 +1,24 @@
+{
+const H=JSON.parse(document.getElementById('hours').textContent)
+const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]))
+const md=p.month+'-'+p.day,hm=p.hour+':'+p.minute
+const day=new Date(Date.UTC(+p.year,p.month-1,+p.day)).getUTCDay()
+const summer=md>=H.summerStart&&md<=H.summerEnd
+let t=(summer?H.summer:H.winter)[day]
+if(!summer&&day===0&&md>H.sundayEnds&&md<H.summerStart)t=null
+const f=s=>{let[h,m]=s.split(':').map(Number);return(h%12||12)+(m?':'+String(m).padStart(2,'0'):'')+(h<12?' am':' pm')}
+const el=document.getElementById('today')
+el.textContent=!t?'Closed today':hm<t[0]?`Open today ${f(t[0])} to ${f(t[1])}`:hm<t[1]?`Open now until ${f(t[1])}`:'Closed for the night'
+document.querySelector(`table[data-s="${summer?'summer':'winter'}"] tr[data-d~="${day}"]`)?.classList.add('now')
+const form=document.getElementById('ask')
+if(form){
+  const item=new URLSearchParams(location.search).get('item')
+  if(item)form.elements.product.value=item.slice(0,120)
+  if(form.dataset.mail)form.addEventListener('submit',e=>{
+    e.preventDefault()
+    const v=n=>form.elements[n].value.trim()
+    location.href=`mailto:${form.dataset.mail}?subject=${encodeURIComponent('Do you have: '+v('product'))}&body=${encodeURIComponent(`${v('message')}\n\nName: ${v('name')}\nPhone: ${v('phone')}`)}`
+    document.getElementById('sent').textContent='Your email app should open with the message ready to send. If it doesn’t, please call the shop.'
+  })
+}
+}
