@@ -47,3 +47,9 @@ if(g)g.onclick=e=>{const b=e.target.closest('button');if(!b)return
   document.getElementById('none').hidden=k>0
   m.hidden=!n;if(n){m.href=b.dataset.link;m.textContent=`Visit ${n}’s website`}}
 }
+{
+const m=document.querySelector('.map')
+const load=()=>{const f=document.createElement('iframe');f.title='Map to the pro shop inside Laurel Lanes';f.referrerPolicy='strict-origin-when-cross-origin';f.src=m.dataset.src;m.replaceChildren(f)}
+const watch=()=>new IntersectionObserver((x,o)=>{if(x.some(i=>i.isIntersecting)){o.disconnect();load()}},{rootMargin:'300px'}).observe(m)
+if(m)document.readyState==='complete'?watch():addEventListener('load',watch)
+}

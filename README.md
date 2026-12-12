@@ -18,3 +18,5 @@ Brand logos belong to their makers. Have Tony confirm he's a dealer for each bra
 In `rack`, `released` is the maker’s date (optional). A ball with a future date shows “Comes out ...” until that day.
 
 Bags: `bagGroups` in `content.json` is what is in the shop, from Tony’s photos of December 12, 2026. Photos are in `static/img/gear/`, with price tags covered.
+
+Images: use WebP, about twice the size they show at (bags 460px wide, balls 440px). The build adds a fingerprint to each file name so browsers can cache it for a year.
